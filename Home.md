@@ -48,13 +48,13 @@ soulboundEnchant = true                              # If true, the mod will loa
 
 ## Datapack tags
 
-# Soft Whitelist
+### Soft Whitelist
 This will define the whitelist of blocks used in `graveSettings.trySoft`. Located at `data/yigd/tags/blocks/soft_whitelist.json`. Used like a normal minecraft tag file
 
-# Replace blacklist
+### Replace blacklist
 This will define the blacklist of blocks used in `graveSettings.tryStrict`. Located at `data/yigd/tags/blocks/replace_blacklist.json`. Used like a normal minecraft tag file
 
-# Support Replace Whitelist
+### Support Replace Whitelist
 This will define the whitelist of blocks used in `graveSettings.blockUnderGrave`. Located at `data/yigd/tags/blocks/support_replace_whitelist.json`. Used like a normal minecraft tag file
 
 
