@@ -60,7 +60,7 @@ This will define the whitelist of blocks used in `graveSettings.blockUnderGrave`
 
 ## Custom datapack files
 
-# Graveyard
+### Graveyard
 With this feature you can specify a number of coordinates that your grave will spawn at if possible, no matter where you die. When you die these coordinates are checked, and if any of them are empty, your grave will generate there. If all coordinates are occupied by a block, normal grave spawning rules will be applied (where you died). With this you can build a public graveyard where all dead player graves will end up at. File for customizing this feature should be created in `data/yigd/custom/graveyard.json`.
 The structure of the json should look something like this:
 ```json
