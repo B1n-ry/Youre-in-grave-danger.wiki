@@ -1,0 +1,86 @@
+# Welcome to the Youre in Grave Danger wiki!
+This wiki is made for modpack makers and server admins and so on to get a greater understanding of how to customize the mod to their liking
+
+## Config file
+```toml
+# Here you can customize everything about the graves
+[graveSettings]
+generateGraves = true                                # Should graves generate or not?
+retrievalType = "ON_USE"                             # How should you retrieve your items? Options available are ON_USE, ON_SNEAK, ON_STAND, and ON_BREAK
+dropType = "IN_INVENTORY"                            # Where items from grave will end up. Options available are IN_INVENTORY and ON_GROUND
+priority = "GRAVE"                                   # What inventory should keep it's layout. Options available are GRAVE and INVENTORY. If set to INVENTORY, items will simply be added on top of existing inventory from grave
+deleteEnchantments = ["minecraft:vanishing_curse"]   # Here you can specify which enchantments should be destroyed on death. Works without graves as well. Here you can add soulbound enchantments if they generate in both your inventory and grave.
+soulboundEnchantments = ["yigd:soulbound"]           # Here you can specify which enchantments should be kept after death. All enchantments will work
+trySoft = true                                       # If true, grave will first try to generate based on a block whitelist (defaulted to air, water and lava). This way you will easier be able to retrieve your grave as it's not inclosed in a lot of blocks in case you suffocated in a wall to death
+tryStrict = true                                     # If true, this will run if trySoft whitelist failed, or if it's disabled. Will place the grave on first best block that does not match any block in the blacklist (defaulted to only bedrock)
+blacklistDimensions = []                             # Here you add dimension IDs that graves are not allowed to spawn inside. You can find the dimension ID next to the dimension name in the top left of your F3 screen
+graveInVoid = true                                   # If true, you will not lose all your items when you fall into the void. If false, your grave will simply not generate when you fall out of the world (grave will still generate with kill command)
+graveSpawnHeight = 2                                 # When you fall into the void and if graveInVoid is set to true, this will decide which y level your grave will attempt to spawn at
+lastResort = "DROP_ITEMS"                            # If both trySoft and tryStrict will fail, or are disabled, this will decide what will happen to your items. Options available are DROP_ITEMS and SET_GRAVE (where the grave will replace whatever block you died at with a grave, no matter where you died)
+defaultXpDrop = false                                # If true, the XP dropped will follow the same rules as vanilla XP drops
+xpDropPercent = 50                                   # If defaultXpDrop is false, this will decide how many percent of your old XP you'll get back. Works with graves disabled as well.
+renderGraveSkull = true                              # Client config. If grave owners skull will be rendered on the grave or not
+renderGraveOwner = true                              # Client config. If grave owners name will be rendered on the grave or not
+adaptRenderer = false                                # Client config. If bottom grave layer should be cloaked by the texture of the block under the grave. If the block is transparent, it'll act as an overlay texture. Else it'll look like the texture's replaced
+tellDeathPos = true                                  # If the mod should tell players where their grave was generated
+
+# Configs that will handle grave robbing mechanic
+[graveSettings.graveRobbing]
+enableRobbing = false                                # If set to true, graves can not only be retrieved by grave owner, but also other players
+onlyMurderer = false                                 # If set to true, will let the killer of the player be able to rob the grave. enableRobbing must be set to true for this to work
+afterTime = 0                                        # If enableRobbing is set to true, this will decide after how long the grave can be robbed. This way the grave owner will sort of be on a timer to get back to their grave
+timeType = "MINUTES"                                 # A time unit for the grave robbing timer (afterTime).
+robPriority = "INVENTORY"                            # Same effect as the normal priority config, except this is applied when robbing graves. This way your inventory can prioritize the grave inventory when the grave is yours, and otherwise just add the dead player's items to your inventory
+
+# Will handle if a block should be placed under the grave in some occations and what block
+[graveSettings.blockUnderGrave]
+generateBlockUnder = true                            # If true, a block will generate as a support block under the grave if the block under the grave would match a block whitelist (defaulted to air, water, and lava)
+inOverWorld = "minecraft:cobblestone"                # What block should generate under the grave in the overworld. Depends on generateUnderBlock
+inNether = "minecraft:soul_soil"                     # What block should generate under the grave in the nether. Depends on generateUnderBlock
+inTheEnd = "minecraft:end_stone"                     # What block should generate under the grave in the end. Depends on generateUnderBlock
+inCustom = "minecraft:dirt"                          # What block should generate under the grave in custom dimensions (dimensions that are neither the overworld, nether nor the end). Depends on generateUnderBlock
+
+# Config not really related to the graves
+[utilitySettings]
+soulboundEnchant = true                              # If true, the mod will load with a custom soulbound enchantment. Requires restart if changed
+```
+
+
+## Datapack tags
+
+# Soft Whitelist
+This will define the whitelist of blocks used in `graveSettings.trySoft`. Located at `data/yigd/tags/blocks/soft_whitelist.json`. Used like a normal minecraft tag file
+
+# Replace blacklist
+This will define the blacklist of blocks used in `graveSettings.tryStrict`. Located at `data/yigd/tags/blocks/replace_blacklist.json`. Used like a normal minecraft tag file
+
+# Support Replace Whitelist
+This will define the whitelist of blocks used in `graveSettings.blockUnderGrave`. Located at `data/yigd/tags/blocks/support_replace_whitelist.json`. Used like a normal minecraft tag file
+
+
+## Custom datapack files
+
+# Graveyard
+With this feature you can specify a number of coordinates that your grave will spawn at if possible, no matter where you die. When you die these coordinates are checked, and if any of them are empty, your grave will generate there. If all coordinates are occupied by a block, normal grave spawning rules will be applied (where you died). With this you can build a public graveyard where all dead player graves will end up at. File for customizing this feature should be created in `data/yigd/custom/graveyard.json`.
+The structure of the json should look something like this:
+```json
+{
+    "coordinates": [
+        {
+            "x": 235,
+            "y": 71,
+            "z": 14
+        },
+        {
+            "x": 237,
+            "y": 71,
+            "z": 14
+        },
+        {
+            "x": 239,
+            "y": 71,
+            "z": 14
+        },
+        ...
+    ]
+}
