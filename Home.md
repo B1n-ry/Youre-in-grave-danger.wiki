@@ -32,6 +32,12 @@ afterTime = 0                                        # If enableRobbing is set t
 timeType = "MINUTES"                                 # A time unit for the grave robbing timer (afterTime).
 robPriority = "INVENTORY"                            # Same effect as the normal priority config, except this is applied when robbing graves. This way your inventory can prioritize the grave inventory when the grave is yours, and otherwise just add the dead player's items to your inventory
 
+# Configs that can determine if graves are on a timer and can despawn
+[graveSettings.graveDeletion]
+canDelete = false                                    # If true, graves will despawn after [afterTime] [timeType] (Defaulted to 1 hour)
+afterTime = 1                                        # Time until grave will despawn. Measured in [tymeType]
+timeType = "HOURS"                                   # Time unit used by afterTime to decide how long until graves despawn
+
 # Will handle if a block should be placed under the grave in some occations and what block
 [graveSettings.blockUnderGrave]
 generateBlockUnder = true                            # If true, a block will generate as a support block under the grave if the block under the grave would match a block whitelist (defaulted to air, water, and lava)
@@ -62,6 +68,7 @@ This will define the whitelist of blocks used in `graveSettings.blockUnderGrave`
 
 ### Graveyard
 With this feature you can specify a number of coordinates that your grave will spawn at if possible, no matter where you die. When you die these coordinates are checked, and if any of them are empty, your grave will generate there. If all coordinates are occupied by a block, normal grave spawning rules will be applied (where you died). With this you can build a public graveyard where all dead player graves will end up at. File for customizing this feature should be created in `data/yigd/custom/graveyard.json`.
+These coordinates are specific to the overworld. Graveyard will and can not attempt to spawn in any other dimension
 The structure of the json should look something like this:
 ```json
 {
