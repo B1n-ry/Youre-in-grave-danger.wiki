@@ -91,3 +91,6 @@ The structure of the json should look something like this:
         ...
     ]
 }
+```
+Note that every coordinate will specify one coordinate each where a grave can generate. Graves will NOT generate between two given coordinates.
+You can add more than just three coordinates, just use the same layout for each coordinate
