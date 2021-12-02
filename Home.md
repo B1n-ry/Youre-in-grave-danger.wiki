@@ -2,6 +2,7 @@
 This wiki is made for modpack makers and server admins and so on to get a greater understanding of how to customize the mod to their liking
 
 ## Config file
+Config file located in `config/yigd.toml`
 ```toml
 # Here you can customize everything about the graves
 [graveSettings]
