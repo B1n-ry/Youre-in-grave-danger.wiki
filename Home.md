@@ -38,6 +38,7 @@ robPriority = "INVENTORY"                            # Same effect as the normal
 canDelete = false                                    # If true, graves will despawn after [afterTime] [timeType] (Defaulted to 1 hour)
 afterTime = 1                                        # Time until grave will despawn. Measured in [tymeType]
 timeType = "HOURS"                                   # Time unit used by afterTime to decide how long until graves despawn
+dropInventory = false                                # If true, grave will drop it's inventory/contents when expiring
 
 # Will handle if a block should be placed under the grave in some occations and what block
 [graveSettings.blockUnderGrave]
