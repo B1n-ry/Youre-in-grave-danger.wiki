@@ -9,6 +9,7 @@ Config file located in `config/yigd.toml`
 generateGraves = true                                # Should graves generate or not?
 retrievalType = "ON_USE"                             # How should you retrieve your items? Options available are ON_USE, ON_SNEAK, ON_STAND, and ON_BREAK
 dropType = "IN_INVENTORY"                            # Where items from grave will end up. Options available are IN_INVENTORY and ON_GROUND
+dropPlayerHead = false                               # If true, players will drop their heads when killed, and they will end up in graves if they are not disabled
 priority = "GRAVE"                                   # What inventory should keep it's layout. Options available are GRAVE and INVENTORY. If set to INVENTORY, items will simply be added on top of existing inventory from grave
 deleteEnchantments = ["minecraft:vanishing_curse"]   # Here you can specify which enchantments should be destroyed on death. Works without graves as well. Here you can add soulbound enchantments if they generate in both your inventory and grave.
 soulboundEnchantments = ["yigd:soulbound"]           # Here you can specify which enchantments should be kept after death. All enchantments will work
@@ -16,6 +17,7 @@ trySoft = true                                       # If true, grave will first
 tryStrict = true                                     # If true, this will run if trySoft whitelist failed, or if it's disabled. Will place the grave on first best block that does not match any block in the blacklist (defaulted to only bedrock)
 blacklistDimensions = []                             # Here you add dimension IDs that graves are not allowed to spawn inside. You can find the dimension ID next to the dimension name in the top left of your F3 screen
 graveInVoid = true                                   # If true, you will not lose all your items when you fall into the void. If false, your grave will simply not generate when you fall out of the world (grave will still generate with kill command)
+ignoreDeathTypes = []                                # Here you can add death sources that should provide no grave being generated if a player is killed by this source. 
 graveSpawnHeight = 2                                 # When you fall into the void and if graveInVoid is set to true, this will decide which y level your grave will attempt to spawn at
 lastResort = "DROP_ITEMS"                            # If both trySoft and tryStrict will fail, or are disabled, this will decide what will happen to your items. Options available are DROP_ITEMS and SET_GRAVE (where the grave will replace whatever block you died at with a grave, no matter where you died)
 defaultXpDrop = false                                # If true, the XP dropped will follow the same rules as vanilla XP drops
@@ -51,8 +53,41 @@ inCustom = "minecraft:dirt"                          # What block should generat
 # Config not really related to the graves
 [utilitySettings]
 soulboundEnchant = true                              # If true, the mod will load with a custom soulbound enchantment. Requires restart if changed
-```
 
+# Config for enabling or disabling commands for everyone
+[commandToggles]
+retrieveGrave = true                                 # Enable the /retrieve_grave command
+```
+<details>
+<summary>### Damage sources</summary>
+Following are valid to write in `graveSettings.ignoreDeathTypes`
+```
+inFire
+lightningBolt
+onFire
+lava
+hotFloor
+inWall
+cramming
+drown
+starve
+cactus
+fall
+flyIntoWall
+outOfWorld
+generic
+magic
+wither
+anvil
+fallingBlock
+dragonBreath
+dryout
+sweetBerryBush
+freeze
+fallingStalactite
+stalagmite
+```
+</details>
 
 ## Datapack tags
 
@@ -74,6 +109,7 @@ These coordinates are specific to the overworld. Graveyard will and can not atte
 The structure of the json should look something like this:
 ```json
 {
+    "point2point": false,
     "coordinates": [
         {
             "x": 235,
@@ -94,7 +130,7 @@ The structure of the json should look something like this:
     ]
 }
 ```
-Note that every coordinate will specify one coordinate each where a grave can generate. Graves will NOT generate between two given coordinates.
-You can add more than just three coordinates, just use the same layout for each coordinate (the x, y, and z object)
+Setting `point2point` to `true` will cause graves to generate on every empty block between the two first given coordinates. 
+Otherwise you can add as many coordinates as you want to generate as many graves in a graveyard as possible.
 
 If you have any further questions, you can DM me on discord - Pixel#6974, or find any alternative way of asking me
