@@ -10,6 +10,8 @@ generateGraves = true                                # Should graves generate or
 retrievalType = "ON_USE"                             # How should you retrieve your items? Options available are ON_USE, ON_SNEAK, ON_STAND, and ON_BREAK
 dropType = "IN_INVENTORY"                            # Where items from grave will end up. Options available are IN_INVENTORY and ON_GROUND
 dropPlayerHead = false                               # If true, players will drop their heads when killed, and they will end up in graves if they are not disabled
+dropGraveBlock = false                               # If true, the grave will drop as a block when you retrieve your items
+requireGraveItem = false                             # If true, graves won't generate on their own, but will be placed from the player inventory if there is one in the players inventory. Unless items will be dropped normally
 priority = "GRAVE"                                   # What inventory should keep it's layout. Options available are GRAVE and INVENTORY. If set to INVENTORY, items will simply be added on top of existing inventory from grave
 deleteEnchantments = ["minecraft:vanishing_curse"]   # Here you can specify which enchantments should be destroyed on death. Works without graves as well. Here you can add soulbound enchantments if they generate in both your inventory and grave.
 soulboundEnchantments = ["yigd:soulbound"]           # Here you can specify which enchantments should be kept after death. All enchantments will work
@@ -100,6 +102,10 @@ This will define the blacklist of blocks used in `graveSettings.tryStrict`. Loca
 ### Support Replace Whitelist
 This will define the whitelist of blocks used in `graveSettings.blockUnderGrave`. Located at `data/yigd/tags/blocks/support_replace_whitelist.json`. Used like a normal minecraft tag file
 
+### Force Item Slots
+This will define which items should try and lock to a specific armor slot. On death this will cause said item to be prioritized to the inventory slot it was last seen in
+This will only work for armor slots and can be used with Cammie's Wearable Backpacks mod. (Any other items will work as well but this is the recommended use)
+Tag file can be found/edited at `data/yigd/tags/items/force_item_slot.json`
 
 ## Custom datapack files
 
