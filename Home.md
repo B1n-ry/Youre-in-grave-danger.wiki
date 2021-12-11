@@ -103,8 +103,8 @@ This will define the blacklist of blocks used in `graveSettings.tryStrict`. Loca
 This will define the whitelist of blocks used in `graveSettings.blockUnderGrave`. Located at `data/yigd/tags/blocks/support_replace_whitelist.json`. Used like a normal minecraft tag file
 
 ### Force Item Slots
-This will define which items should try and lock to a specific armor slot. On death this will cause said item to be prioritized to the inventory slot it was last seen in
-This will only work for armor slots and can be used with Cammie's Wearable Backpacks mod. (Any other items will work as well but this is the recommended use)
+This will define which items should try and lock to a specific armor slot. On death this will cause said item to be prioritized to the inventory slot it was last seen in.
+This will only work for armor slots and can be used with Cammie's Wearable Backpacks mod. (Any other items will work as well but this is the recommended use).
 Tag file can be found/edited at `data/yigd/tags/items/force_item_slot.json`
 
 ## Custom datapack files
