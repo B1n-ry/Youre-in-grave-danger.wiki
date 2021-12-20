@@ -139,4 +139,4 @@ The structure of the json should look something like this:
 Setting `point2point` to `true` will cause graves to generate on every empty block between the two first given coordinates. 
 Otherwise you can add as many coordinates as you want to generate as many graves in a graveyard as possible.
 
-If you have any further questions, you can DM me on discord - Pixel#6974, or find any alternative way of asking me
+If you have any further questions, you can join my [discord server](https://discord.gg/FkxX2426rA), or find any alternative way of asking me
