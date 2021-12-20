@@ -60,11 +60,13 @@ soulboundEnchant = true                              # If true, the mod will loa
 [commandToggles]
 retrieveGrave = true                                 # Enable the /retrieve_grave command
 ```
-<h3 display="inline-block">Damage sources</h3><details>
-<summary></summary>
+<details>
+<summary>
+Damage sources
+</summary>
 Following are valid to write in <code>graveSettings.ignoreDeathTypes</code>
-```
-inFire
+
+<pre><code>inFire
 lightningBolt
 onFire
 lava
@@ -87,7 +89,7 @@ dryout
 sweetBerryBush
 freeze
 fallingStalactite
-stalagmite```
+stalagmite</code></pre>
 </details>
 
 ## Datapack tags
