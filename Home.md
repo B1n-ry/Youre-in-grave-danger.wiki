@@ -61,7 +61,8 @@ soulboundEnchant = true                              # If true, the mod will loa
 retrieveGrave = true                                 # Enable the /retrieve_grave command
 ```
 <details>
-<summary>### Damage sources</summary>
+<summary><br>
+### Damage sources</summary>
 Following are valid to write in `graveSettings.ignoreDeathTypes`
 ```
 inFire
