@@ -12,6 +12,7 @@ dropType = "IN_INVENTORY"                            # Where items from grave wi
 dropPlayerHead = false                               # If true, players will drop their heads when killed, and they will end up in graves if they are not disabled
 dropGraveBlock = false                               # If true, the grave will drop as a block when you retrieve your items
 requireGraveItem = false                             # If true, graves won't generate on their own, but will be placed from the player inventory if there is one in the players inventory. Unless items will be dropped normally
+generateEmptyGraves = false                          # If true graves will generate even if player have no items equipped or any xp when they die. An empty grave will generate
 priority = "GRAVE"                                   # What inventory should keep it's layout. Options available are GRAVE and INVENTORY. If set to INVENTORY, items will simply be added on top of existing inventory from grave
 deleteEnchantments = ["minecraft:vanishing_curse"]   # Here you can specify which enchantments should be destroyed on death. Works without graves as well. Here you can add soulbound enchantments if they generate in both your inventory and grave.
 soulboundEnchantments = ["yigd:soulbound"]           # Here you can specify which enchantments should be kept after death. All enchantments will work
@@ -27,6 +28,7 @@ xpDropPercent = 50                                   # If defaultXpDrop is false
 renderGraveSkull = true                              # Client config. If grave owners skull will be rendered on the grave or not
 renderGraveOwner = true                              # Client config. If grave owners name will be rendered on the grave or not
 adaptRenderer = false                                # Client config. If bottom grave layer should be cloaked by the texture of the block under the grave. If the block is transparent, it'll act as an overlay texture. Else it'll look like the texture's replaced
+glowingGrave = false                                 # If true on both client and server, graves will render completely white and through blocks when more than 10 blocks away from the player
 tellDeathPos = true                                  # If the mod should tell players where their grave was generated
 
 # Configs that will handle grave robbing mechanic
