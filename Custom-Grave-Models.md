@@ -93,6 +93,8 @@ If you try to nest elements in each other it will not work. Please try and keep 
 Optional fields include element/cube name, skull rotation, and scaling for the skull. The skull and text itself are also optional. If anything else would be to be left out, the model would break and textures would be weird.
 
 ## Creating your own model
-I would recommend using blockbench for creating new grave models. For optimal efficiency, use the `Java Block/Item` format, and change `UV Mode` to `Box UV`. When you are done designing the model, you can customize skull and text features
+I would recommend using blockbench for creating new grave models. For optimal efficiency, use the `Java Block/Item` format, and change `UV Mode` to `Box UV`. When you are done designing the model, you can customize skull and text features.
+
+When you are done designing you model, create a new resource pack and make sure your json file ends up in `[resourcepack]/assets/yigd/models/block/grave.json`. If you want to put this on a server (this will only alter the server block hitbox), place the json file in a datapack at `[datapack]/data/yigd/custom/grave.json` as well.
 
 If you have any questions or if anything should be better specified, please ask/tell me. You can find me in my [discord server](https://discord.gg/GyrfpAVH3Q)
