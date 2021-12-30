@@ -25,10 +25,6 @@ graveSpawnHeight = 2                                 # When you fall into the vo
 lastResort = "DROP_ITEMS"                            # If both trySoft and tryStrict will fail, or are disabled, this will decide what will happen to your items. Options available are DROP_ITEMS and SET_GRAVE (where the grave will replace whatever block you died at with a grave, no matter where you died)
 defaultXpDrop = false                                # If true, the XP dropped will follow the same rules as vanilla XP drops
 xpDropPercent = 50                                   # If defaultXpDrop is false, this will decide how many percent of your old XP you'll get back. Works with graves disabled as well.
-renderGraveSkull = true                              # Client config. If grave owners skull will be rendered on the grave or not
-renderGraveOwner = true                              # Client config. If grave owners name will be rendered on the grave or not
-adaptRenderer = false                                # Client config. If bottom grave layer should be cloaked by the texture of the block under the grave. If the block is transparent, it'll act as an overlay texture. Else it'll look like the texture's replaced
-glowingGrave = false                                 # If true on both client and server, graves will render completely white and through blocks when more than 10 blocks away from the player
 tellDeathPos = true                                  # If the mod should tell players where their grave was generated
 
 # Configs that will handle grave robbing mechanic
@@ -53,6 +49,15 @@ inOverWorld = "minecraft:cobblestone"                # What block should generat
 inNether = "minecraft:soul_soil"                     # What block should generate under the grave in the nether. Depends on generateUnderBlock
 inTheEnd = "minecraft:end_stone"                     # What block should generate under the grave in the end. Depends on generateUnderBlock
 inCustom = "minecraft:dirt"                          # What block should generate under the grave in custom dimensions (dimensions that are neither the overworld, nether nor the end). Depends on generateUnderBlock
+
+# This can also be refered to as client config since most of this is only used on the client. It will handle how graves render
+[graveSettings.graveRenderSettings]
+useRenderFeatures = true                             # If false, graves will use a static model. May be used if there are a lot of graves causing lag
+renderGraveSkull = true                              # If grave owners skull will be rendered on the grave or not
+renderGraveOwner = true                              # If grave owners name will be rendered on the grave or not
+textShadow = true                                    # If true, grave text will render with a "shadow"
+adaptRenderer = false                                # If bottom grave layer should be cloaked by the texture of the block under the grave. If the block is transparent, it'll act as an overlay texture. Else it'll look like the texture's replaced
+glowingGrave = false                                 # If true on both client and server, graves will render completely white and through blocks when more than 10 blocks away from the player
 
 # Config not really related to the graves
 [utilitySettings]
@@ -121,16 +126,19 @@ The structure of the json should look something like this:
     "point2point": false,
     "coordinates": [
         {
+            "direction": "NORTH",
             "x": 235,
             "y": 71,
             "z": 14
         },
         {
+            "direction": "EAST",
             "x": 237,
             "y": 71,
             "z": 14
         },
         {
+            "direction": "WEST",
             "x": 239,
             "y": 71,
             "z": 14
@@ -141,5 +149,9 @@ The structure of the json should look something like this:
 ```
 Setting `point2point` to `true` will cause graves to generate on every empty block between the two first given coordinates. 
 Otherwise you can add as many coordinates as you want to generate as many graves in a graveyard as possible.
+The `direction` field is optional. If not included graves will generate the same direction as you were facing on death. The corresponding value can be any of `NORTH`, `WEST`, `SOUTH`, or `EAST`, and has to be in full capitals.
 
-If you have any further questions, you can join my [discord server](https://discord.gg/FkxX2426rA), or find any alternative way of asking me
+### Grave
+Since resource packs does not work on servers, you can instead place your `grave.json` file here, to use its hitbox. This will only sync the hitbox for people who are using the same hitbox as the server. This will not force users to use this hitbox on their clients. By default this hitbox is empty, which should result in all client hitboxes working without any lag or issues.
+
+If you have any further questions, you can join my [discord server](https://discord.gg/GyrfpAVH3Q), or find any alternative way of asking me
