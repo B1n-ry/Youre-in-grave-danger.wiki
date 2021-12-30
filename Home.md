@@ -152,6 +152,6 @@ Otherwise you can add as many coordinates as you want to generate as many graves
 The `direction` field is optional. If not included graves will generate the same direction as you were facing on death. The corresponding value can be any of `NORTH`, `WEST`, `SOUTH`, or `EAST`, and has to be in full capitals.
 
 ### Grave
-Since resource packs does not work on servers, you can instead place your `grave.json` file here, to use its hitbox. This will only sync the hitbox for people who are using the same hitbox as the server. This will not force users to use this hitbox on their clients. By default this hitbox is empty, which should result in all client hitboxes working without any lag or issues.
+Since resource packs does not work on servers, you can instead place your `grave.json` file in your `data/yigd/custom` folder, to use its hitbox. This will only sync the hitbox for people who are using the same hitbox as the server. This will not force users to use this hitbox on their clients. By default this hitbox is empty, which should result in all client hitboxes working without any lag or issues.
 
 If you have any further questions, you can join my [discord server](https://discord.gg/GyrfpAVH3Q), or find any alternative way of asking me
