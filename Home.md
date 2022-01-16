@@ -29,10 +29,10 @@ tellDeathPos = true                                  # If the mod should tell pl
 
 # Configs that will handle grave robbing mechanic
 [graveSettings.graveRobbing]
-enableRobbing = false                                # If set to true, graves can not only be retrieved by grave owner, but also other players
+enableRobbing = true                                 # If set to true, graves can not only be retrieved by grave owner, but also other players
 onlyMurderer = false                                 # If set to true, will let the killer of the player be able to rob the grave. enableRobbing must be set to true for this to work
-afterTime = 0                                        # If enableRobbing is set to true, this will decide after how long the grave can be robbed. This way the grave owner will sort of be on a timer to get back to their grave
-timeType = "MINUTES"                                 # A time unit for the grave robbing timer (afterTime).
+afterTime = 1                                        # If enableRobbing is set to true, this will decide after how long the grave can be robbed. This way the grave owner will sort of be on a timer to get back to their grave
+timeType = "HOURS"                                   # A time unit for the grave robbing timer (afterTime).
 robPriority = "INVENTORY"                            # Same effect as the normal priority config, except this is applied when robbing graves. This way your inventory can prioritize the grave inventory when the grave is yours, and otherwise just add the dead player's items to your inventory
 
 # Configs that can determine if graves are on a timer and can despawn
@@ -57,15 +57,21 @@ renderGraveSkull = true                              # If grave owners skull wil
 renderGraveOwner = true                              # If grave owners name will be rendered on the grave or not
 textShadow = true                                    # If true, grave text will render with a "shadow"
 adaptRenderer = false                                # If bottom grave layer should be cloaked by the texture of the block under the grave. If the block is transparent, it'll act as an overlay texture. Else it'll look like the texture's replaced
-glowingGrave = false                                 # If true on both client and server, graves will render completely white and through blocks when more than 10 blocks away from the player
+glowingGrave = false                                 # If true on both client and server, graves will render completely white and through blocks when not close to the player. Distance can be configured
+glowMinDistance = 10                                 # Sets the radius of in which graves will now "glow", if it can "glow"
 
 # Config not really related to the graves
 [utilitySettings]
 soulboundEnchant = true                              # If true, the mod will load with a custom soulbound enchantment. Requires restart if changed
+teleportScroll = false                               # If true, the mod will load with the Scroll of Return item, which will teleport you to your last grave when used
 
 # Config for enabling or disabling commands for everyone
 [commandToggles]
-retrieveGrave = true                                 # Enable the /retrieve_grave command
+retrieveGrave = true                                 # Enable the /yigd restore command
+robGrave = true                                      # Enable the /yigd rob command
+selfView = true                                      # Enable the /yigd grave command for non OPs
+adminView = true                                     # Enable the /yigd grave [user] command for OPs
+moderateGraves = true                                # Enable the /yigd moderate command
 ```
 <details>
 <summary>
@@ -100,6 +106,7 @@ stalagmite</code></pre>
 </details>
 
 ## Datapack tags
+Datapack files can be added with datapacks. If you want files to be loaded at all worlds I would suggest using kubejs, openloader or paxi, or any other mod that will add a global data/datapack folder
 
 ### Soft Whitelist
 This will define the whitelist of blocks used in `graveSettings.trySoft`. Located at `data/yigd/tags/blocks/soft_whitelist.json`. Used like a normal minecraft tag file
@@ -115,7 +122,11 @@ This will define which items should try and lock to a specific armor slot. On de
 This will only work for armor slots and can be used with Cammie's Wearable Backpacks mod. (Any other items will work as well but this is the recommended use).
 Tag file can be found/edited at `data/yigd/tags/items/force_item_slot.json`
 
+### Soulbound Items
+If there are any items that should be using the soulbound trait at all times no matter enchantment, they can be added here. Tag can be found/edited at `data/yigd/tags/items/soulbound_item.json`
+
 ## Custom datapack files
+These files are added to datapacks. The information about datapack tags applies to this in a similar manner
 
 ### Graveyard
 With this feature you can specify a number of coordinates that your grave will spawn at if possible, no matter where you die. When you die these coordinates are checked, and if any of them are empty, your grave will generate there. If all coordinates are occupied by a block, normal grave spawning rules will be applied (where you died). With this you can build a public graveyard where all dead player graves will end up at. File for customizing this feature should be created in `data/yigd/custom/graveyard.json`.
@@ -153,5 +164,7 @@ The `direction` field is optional. If not included graves will generate the same
 
 ### Grave
 Since resource packs does not work on servers, you can instead place your `grave.json` file in your `data/yigd/custom` folder, to use its hitbox. This will only sync the hitbox for people who are using the same hitbox as the server. This will not force users to use this hitbox on their clients. By default this hitbox is empty, which should result in all client hitboxes working without any lag or issues.
+
+
 
 If you have any further questions, you can join my [discord server](https://discord.gg/GyrfpAVH3Q), or find any alternative way of asking me
