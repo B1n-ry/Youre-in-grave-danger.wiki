@@ -14,7 +14,7 @@ dropGraveBlock = false                               # If true, the grave will d
 requireGraveItem = false                             # If true, graves won't generate on their own, but will be placed from the player inventory if there is one in the players inventory. Unless items will be dropped normally
 generateEmptyGraves = false                          # If true graves will generate even if player have no items equipped or any xp when they die. An empty grave will generate
 ignoreSpawnProtection = true                         # Should spawn protection be ignored when claiming/retrieving graves?
-priority = "GRAVE"                                   # What inventory should keep it's layout. Options available are GRAVE and INVENTORY. If set to INVENTORY, items will simply be added on top of existing inventory from grave
+priority = "GRAVE"                                   # What inventory should keep it's layout. Options available are GRAVE and INVENTORY. If set to INVENTORY, items will simply be added on top of existing inventory from grave. Will sync to server
 deleteEnchantments = ["minecraft:vanishing_curse"]   # Here you can specify which enchantments should be destroyed on death. Works without graves as well. Here you can add soulbound enchantments if they generate in both your inventory and grave.
 soulboundEnchantments = ["yigd:soulbound"]           # Here you can specify which enchantments should be kept after death. All enchantments will work
 applyBindingCurse = true                             # If graves should detect and place curse of binding in your inventory in a balanced way
@@ -36,7 +36,7 @@ enableRobbing = true                                 # If set to true, graves ca
 onlyMurderer = false                                 # If set to true, will let the killer of the player be able to rob the grave. enableRobbing must be set to true for this to work
 afterTime = 1                                        # If enableRobbing is set to true, this will decide after how long the grave can be robbed. This way the grave owner will sort of be on a timer to get back to their grave
 timeType = "HOURS"                                   # A time unit for the grave robbing timer (afterTime).
-robPriority = "INVENTORY"                            # Same effect as the normal priority config, except this is applied when robbing graves. This way your inventory can prioritize the grave inventory when the grave is yours, and otherwise just add the dead player's items to your inventory
+robPriority = "INVENTORY"                            # Same effect as the normal priority config, except this is applied when robbing graves. This way your inventory can prioritize the grave inventory when the grave is yours, and otherwise just add the dead player's items to your inventory. Will sync with server
 
 # Configs that can determine if graves are on a timer and can despawn
 [graveSettings.graveDeletion]
@@ -60,12 +60,14 @@ renderGraveSkull = true                              # If grave owners skull wil
 renderGraveOwner = true                              # If grave owners name will be rendered on the grave or not
 textShadow = true                                    # If true, grave text will render with a "shadow"
 adaptRenderer = false                                # If bottom grave layer should be cloaked by the texture of the block under the grave. If the block is transparent, it'll act as an overlay texture. Else it'll look like the texture's replaced
-glowingGrave = false                                 # If true on both client and server, graves will render completely white and through blocks when not close to the player. Distance can be configured
-glowMinDistance = 10                                 # Sets the radius of in which graves will now "glow", if it can "glow"
+glowingGrave = true                                  # If true on both client and server, graves will render completely white and through blocks when not close to the player. Distance can be configured
+glowMinDistance = 0                                  # Sets the radius of in which graves will now "glow", if it can "glow"
+glowMaxDistance = 10                                 # Render distance for glowing effect. You have to be this many blocks or closer for it to take effect
 
 # Config not really related to the graves
 [utilitySettings]
 soulboundEnchant = true                              # If true, the mod will load with a custom soulbound enchantment. Requires restart if changed
+deathSightEnchant = false                            # If  true, the mod will load with a helmet enchantment which will make all graves always render with the glowing effect.
 teleportScroll = false                               # If true, the mod will load with the Scroll of Return item, which will teleport you to your last grave when used
 
 # Config for enabling or disabling commands for everyone
