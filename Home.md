@@ -45,6 +45,16 @@ afterTime = 1                                        # Time until grave will des
 timeType = "HOURS"                                   # Time unit used by afterTime to decide how long until graves despawn
 dropInventory = false                                # If true, grave will drop it's inventory/contents when expiring
 
+# Will handle possible items from being deleted from the grave on death.
+[graveSettings.itemLoss]
+enableLoss = false                                   # If true, items can be destroyed from the grave
+ignoreSoulboundItems = true                          # If true, soulbound items will not be tested for deletion. If false they will
+affectStacks = false                                 # If true, entire stacks will be cleared. If false, only one item will disappear
+usePercentRange = false                              # If true, range of items tested for deletion will be based on a percentage of slots in your inventory with items in them. Not total amount of items
+lossRangeFrom = 0                                    # Lower limit of how many items/stacks can be tested for deletion
+lossRangeTo = 5                                      # Upper limit of how many items/stacks can be tested for deletion. If less than the lower limit, the lower limit will always be tested. If not a random amount between lower and upper range will.
+percentChanceOfLoss = 100                            # When a item/stack is tested for deletion, this will decide the probability of the item being deleted. Default to 100% (always delete)
+
 # Will handle if a block should be placed under the grave in some occations and what block
 [graveSettings.blockUnderGrave]
 generateBlockUnder = true                            # If true, a block will generate as a support block under the grave if the block under the grave would match a block whitelist (defaulted to air, water, and lava)
@@ -69,6 +79,11 @@ glowMaxDistance = 10                                 # Render distance for glowi
 soulboundEnchant = true                              # If true, the mod will load with a custom soulbound enchantment. Requires restart if changed
 deathSightEnchant = false                            # If  true, the mod will load with a helmet enchantment which will make all graves always render with the glowing effect.
 teleportScroll = false                               # If true, the mod will load with the Scroll of Return item, which will teleport you to your last grave when used
+
+# Configs for the scroll item. By default it will not be loaded
+[utilitySettings.scrollItem]
+scrollType = "DISABLED"                              # What scroll type should be used. DISABLED: the item will not be registred. INFO_SCROLL: The scroll will give info about your grave. SCROLL_OF_RETURN: The scroll will teleport you back to your grave
+retrieveOnRespawn = true                             # Weather or not the scroll should be given to you when you respawn (after you died)
 
 # Config for enabling or disabling commands for everyone
 [commandToggles]
@@ -129,6 +144,9 @@ Tag file can be found/edited at `data/yigd/tags/items/force_item_slot.json`
 
 ### Soulbound Items
 If there are any items that should be using the soulbound trait at all times no matter enchantment, they can be added here. Tag can be found/edited at `data/yigd/tags/items/soulbound_item.json`
+
+### Random Delete Blacklist
+If the config graveSettings.itemLoss is enabled, items in this tag will be unaffected by the random delete. Empty by default. To not lose too much valuables you can add these items here (shulker boxes, backpacks, and similar items)
 
 ## Custom datapack files
 These files are added to datapacks. The information about datapack tags applies to this in a similar manner
