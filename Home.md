@@ -14,12 +14,15 @@ dropGraveBlock = false                               # If true, the grave will d
 requireGraveItem = false                             # If true, graves won't generate on their own, but will be placed from the player inventory if there is one in the players inventory. Unless items will be dropped normally
 generateEmptyGraves = false                          # If true graves will generate even if player have no items equipped or any xp when they die. An empty grave will generate
 ignoreSpawnProtection = true                         # Should spawn protection be ignored when claiming/retrieving graves?
+deathInSpawnProtection = "CREATE_GRAVE"              # What should happen when you die in spawn protected areas? Should a grave generate, should your items drop on the ground or should they stay in your inventory on death? Options are DROP_ITEMS, CREATE_GRAVE and KEEP_ITEMS.
 priority = "GRAVE"                                   # What inventory should keep it's layout. Options available are GRAVE and INVENTORY. If set to INVENTORY, items will simply be added on top of existing inventory from grave. Will sync to server
+unlockableGraves = true                              # If enabled, players can unlock their graves for anyone to rob through the grave GUI.
 deleteEnchantments = ["minecraft:vanishing_curse"]   # Here you can specify which enchantments should be destroyed on death. Works without graves as well. Here you can add soulbound enchantments if they generate in both your inventory and grave.
 soulboundEnchantments = ["yigd:soulbound"]           # Here you can specify which enchantments should be kept after death. All enchantments will work
 applyBindingCurse = true                             # If graves should detect and place curse of binding in your inventory in a balanced way
-trySoft = true                                       # If true, grave will first try to generate based on a block whitelist (defaulted to air, water and lava). This way you will easier be able to retrieve your grave as it's not inclosed in a lot of blocks in case you suffocated in a wall to death
+trySoft = false                                      # If true, grave will first try to generate based on a block whitelist (defaulted to air, water and lava). This way you will easier be able to retrieve your grave as it's not inclosed in a lot of blocks in case you suffocated in a wall to death
 tryStrict = true                                     # If true, this will run if trySoft whitelist failed, or if it's disabled. Will place the grave on first best block that does not match any block in the blacklist (defaulted to only bedrock)
+replaceWhenClaimed = true                            # If enabled, when graves are looted the block the grave replaced will return in it's place.
 blacklistDimensions = []                             # Here you add dimension IDs that graves are not allowed to spawn inside. You can find the dimension ID next to the dimension name in the top left of your F3 screen
 graveInVoid = true                                   # If true, you will not lose all your items when you fall into the void. If false, your grave will simply not generate when you fall out of the world (grave will still generate with kill command)
 ignoreDeathTypes = []                                # Here you can add death sources that should provide no grave being generated if a player is killed by this source. 
@@ -29,6 +32,7 @@ putXpInGrave = true                                  # If false, XP will drop ou
 defaultXpDrop = false                                # If true, the XP dropped will follow the same rules as vanilla XP drops
 xpDropPercent = 50                                   # If defaultXpDrop is false, this will decide how many percent of your old XP you'll get back. Works with graves disabled as well.
 tellDeathPos = true                                  # If the mod should tell players where their grave was generated
+maxGraveBackups = 50                                 # How many graves can be backed up per player. This is not the max amount of graves in the world of a player, just as many as the grave GUI will allow you to see, and you can restore/rob with commands
 
 # Configs that will handle grave robbing mechanic
 [graveSettings.graveRobbing]
@@ -63,6 +67,12 @@ inNether = "minecraft:soul_soil"                     # What block should generat
 inTheEnd = "minecraft:end_stone"                     # What block should generate under the grave in the end. Depends on generateUnderBlock
 inCustom = "minecraft:dirt"                          # What block should generate under the grave in custom dimensions (dimensions that are neither the overworld, nether nor the end). Depends on generateUnderBlock
 
+# This config tab will let you configure how some mods will integrate with this mod
+[graveSettings.graveCompatConfig]
+levelzXpInGraves = true                              # If levelz xp should be stored in graves. Levels are not stored
+levelzXpDropPercent = 100                            # How much of levelz xp should be kept of what you have
+claimRuleOverride = "CREATE_GRAVE"                   # What should happen when you die in a claimed area? Should you keep all your items? Should a grave spawn? Should all your items drop on the ground? Different options are CREATE_GRAVE, DROP_ITEMS, and KEEP_ITEMS.
+
 # This can also be refered to as client config since most of this is only used on the client. It will handle how graves render
 [graveSettings.graveRenderSettings]
 useRenderFeatures = true                             # If false, graves will use a static model. May be used if there are a lot of graves causing lag
@@ -78,20 +88,34 @@ glowMaxDistance = 10                                 # Render distance for glowi
 [utilitySettings]
 soulboundEnchant = true                              # If true, the mod will load with a custom soulbound enchantment. Requires restart if changed
 deathSightEnchant = false                            # If  true, the mod will load with a helmet enchantment which will make all graves always render with the glowing effect.
-teleportScroll = false                               # If true, the mod will load with the Scroll of Return item, which will teleport you to your last grave when used
 
 # Configs for the scroll item. By default it will not be loaded
 [utilitySettings.scrollItem]
 scrollType = "DISABLED"                              # What scroll type should be used. DISABLED: the item will not be registred. INFO_SCROLL: The scroll will give info about your grave. SCROLL_OF_RETURN: The scroll will teleport you back to your grave
 retrieveOnRespawn = true                             # Weather or not the scroll should be given to you when you respawn (after you died)
 
+# These configs will let you configure an optional grave key feature. By default this item won't be loaded into the game
+[utilitySettings.graveKeySettings]
+enableKeys = false                                   # If grave keys should be loaded when game loads.
+alwaysRequire = false                                # If this is enabled graves will not care who you are, only that you have a correct key
+retrieveOnRespawn = true                             # If true you'll receive a grave key when you respawn that can unlock your latest grave
+getFromGui = false                                   # If true, you can get a grave key from the grave GUI
+rebindable = false                                   # If true, graves keys are rebindable by sneaking and right clicking with the key in your main hand. When doing this they key will bind to your latest grave.
+graveKeySpecification = "PLAYER"                     # What scope the grave key will search in. Graves are either specific to one grave, a player, or all keys unlock all graves. Keys don't have to be changed when changing this config. Options available for this config are GRAVE, PLAYER, and ALL.
+
 # Config for enabling or disabling commands for everyone
 [commandToggles]
+coreCommandName = "yigd"                             # This will let you configure the root name of the command. For example you can change the command from /yigd restore to /graves restore
 retrieveGrave = true                                 # Enable the /yigd restore command
 robGrave = true                                      # Enable the /yigd rob command
-selfView = true                                      # Enable the /yigd grave command for non OPs
+selfView = true                                      # Enable the /yigd grave command for non OPs (same behaviour as /yigd)
 adminView = true                                     # Enable the /yigd grave [user] command for OPs
 moderateGraves = true                                # Enable the /yigd moderate command
+clearGraveBackups = true                             # Enable the /yigd clear command, which remove all backup graves from that player
+whitelist = true                                     # Enable the root command /yigd whitelist
+whitelistAdd = true                                  # Enable the /yigd whitelist add [user] command. Will let you add players as whitelist or blacklist for who will cause graves to spawn when they die.
+whitelistRemove = true                               # Enable the /yigd whitelist remove [user] command. Will let you remove players as whitelist or blacklist for who will cause graves to spawn when they die.
+whitelistToggle = true                               # Enable the /yigd whitelist toggle command, which will toggle the list between a whitelist and a blacklist.
 ```
 <details>
 <summary>
@@ -146,7 +170,10 @@ Tag file can be found/edited at `data/yigd/tags/items/force_item_slot.json`
 If there are any items that should be using the soulbound trait at all times no matter enchantment, they can be added here. Tag can be found/edited at `data/yigd/tags/items/soulbound_item.json`
 
 ### Random Delete Blacklist
-If the config graveSettings.itemLoss is enabled, items in this tag will be unaffected by the random delete. Empty by default. To not lose too much valuables you can add these items here (shulker boxes, backpacks, and similar items)
+If the config graveSettings.itemLoss is enabled, items in this tag will be unaffected by the random delete. Empty by default. To not lose too much valuables you can add these items here (shulker boxes, backpacks, and similar items). Tag can be found/edited at `data/yigd/tags/items/random_delete_blacklist.json`
+
+### Soulbound Blacklist
+Items in this tag can not get enchanted with the soulbound enchantment. Tag can be found/edited at `data/yigd/tags/items/soulbound_blacklist.json`
 
 ## Custom datapack files
 These files are added to datapacks. The information about datapack tags applies to this in a similar manner
@@ -187,6 +214,30 @@ The `direction` field is optional. If not included graves will generate the same
 
 ### Grave
 Since resource packs does not work on servers, you can instead place your `grave.json` file in your `data/yigd/custom` folder, to use its hitbox. This will only sync the hitbox for people who are using the same hitbox as the server. This will not force users to use this hitbox on their clients. By default this hitbox is empty, which should result in all client hitboxes working without any lag or issues.
+
+## Grave Areas
+If you want specific coordinates to override grave generation, you can add these areas in this file. 
+```json
+{
+    "values": [
+        {
+            "from": [100, 0, 100],
+            "to": [300, 100, 300],
+            "place_graves": false,
+            "y_dependant": false,
+            "world_id": "minecraft:overworld"
+        }
+        ...
+    ]
+}
+```
+Do note that "from" coordinates **must** be less than the "to" coordinates.
+`values` is the list/array of all the area overrides.
+`from` is the lesser coordinate
+`to` is the grater coordinate (x, y, and z must be grater than `from` x, y, and z)
+`place_graves` is a boolean to weather graves should be placed or not (if graves are disabled you can still generate graves by being in one of these areas where it's activated)
+`y_dependant` is a boolean to tell weather the Y coordinates should be taken into account. If there's a defined height to the override area.
+`world_id` is the minecraft ID that refers to whatever world you want the override to be active in
 
 
 
