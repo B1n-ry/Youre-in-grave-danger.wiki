@@ -19,6 +19,8 @@ priority = "GRAVE"                                   # What inventory should kee
 unlockableGraves = true                              # If enabled, players can unlock their graves for anyone to rob through the grave GUI.
 deleteEnchantments = ["minecraft:vanishing_curse"]   # Here you can specify which enchantments should be destroyed on death. Works without graves as well. Here you can add soulbound enchantments if they generate in both your inventory and grave.
 soulboundEnchantments = ["yigd:soulbound"]           # Here you can specify which enchantments should be kept after death. All enchantments will work
+voidSlots = []                                       # Here you specify which slots should never end up in your grave. These are integers and is set by their slot ID
+soulboundSlots = []                                  # Here you specify which slots will always carry the soulbound trait. These are integers and is set by their slot ID
 applyBindingCurse = true                             # If graves should detect and place curse of binding in your inventory in a balanced way
 trySoft = false                                      # If true, grave will first try to generate based on a block whitelist (defaulted to air, water and lava). This way you will easier be able to retrieve your grave as it's not inclosed in a lot of blocks in case you suffocated in a wall to death
 tryStrict = true                                     # If true, this will run if trySoft whitelist failed, or if it's disabled. Will place the grave on first best block that does not match any block in the blacklist (defaulted to only bedrock)
@@ -157,6 +159,16 @@ freeze
 fallingStalactite
 stalagmite</code></pre>
 </details>
+
+<details>
+<summary>
+Inventory slot IDs
+</summary>
+<pre>
+<img src="https://i.imgur.com/lTk0FQh.png" alt="inventory IDs"/>
+</pre>
+</details>
+
 
 ## Datapack tags
 Datapack files can be added with datapacks. If you want files to be loaded at all worlds I would suggest using kubejs, openloader or paxi, or any other mod that will add a global data/datapack folder
