@@ -84,10 +84,19 @@ glowingGrave = true                                  # If true on both client an
 glowMinDistance = 0                                  # Sets the radius of in which graves will now "glow", if it can "glow"
 glowMaxDistance = 10                                 # Render distance for glowing effect. You have to be this many blocks or closer for it to take effect
 
-# Config not really related to the graves
-[utilitySettings]
-soulboundEnchant = true                              # If true, the mod will load with a custom soulbound enchantment. Requires restart if changed
-deathSightEnchant = false                            # If  true, the mod will load with a helmet enchantment which will make all graves always render with the glowing effect.
+# Config for the soulbound enchantment
+[utilitySettings.soulboundEnchant]
+enabled = true                                       # If true the enchantment will be registered
+isTreasure = false                                   # If true enchantment will behave like mending
+villagerTrade = true                                 # If enchantment will be offered randomly by librarians
+tableAndLoot = false                                 # If enchantment should be used randomly enchanting loot items, or end up in the enchantment table
+
+#Config for the deathsight enchantment
+[utilitySettings.deathSightEnchant]
+enabled = false                                      # If  true, the mod will load with a helmet enchantment which will make all graves always render with the glowing effect.
+isTreasure = true                                    # If true enchantment will behave like mending
+villagerTrade = true                                 # If enchantment will be offered randomly by librarians
+tableAndLoot = true                                  # If enchantment should be used randomly enchanting loot items, or end up in the enchantment table
 
 # Configs for the scroll item. By default it will not be loaded
 [utilitySettings.scrollItem]
