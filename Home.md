@@ -23,8 +23,10 @@ voidSlots = []                                       # Here you specify which sl
 soulboundSlots = []                                  # Here you specify which slots will always carry the soulbound trait. These are integers and is set by their slot ID
 applyBindingCurse = true                             # If graves should detect and place curse of binding in your inventory in a balanced way
 trySoft = false                                      # If true, grave will first try to generate based on a block whitelist (defaulted to air, water and lava). This way you will easier be able to retrieve your grave as it's not inclosed in a lot of blocks in case you suffocated in a wall to death
+trySoftApproach = "RADIUS"                           # How the trySoft config should operate. RADIUS: loop through blocks outwards from the death pos in all directions. CLOSEST_Y: loop through blocks both up and down along the y-axis, but same x and z values (closest block on the same y-axis). Y_UP: Find first possible position only going up from the death pos
 tryStrict = true                                     # If true, this will run if trySoft whitelist failed, or if it's disabled. Will place the grave on first best block that does not match any block in the blacklist (defaulted to only bedrock)
 replaceWhenClaimed = true                            # If enabled, when graves are looted the block the grave replaced will return in it's place.
+persistGraves = false                                # Graves don't disappear when claimed. Instead when clicking them after they've been claimed they tell you about the death (death message and death day). You can then mine the grave with silk touch to move it with it's nbt data
 blacklistDimensions = []                             # Here you add dimension IDs that graves are not allowed to spawn inside. You can find the dimension ID next to the dimension name in the top left of your F3 screen
 graveInVoid = true                                   # If true, you will not lose all your items when you fall into the void. If false, your grave will simply not generate when you fall out of the world (grave will still generate with kill command)
 ignoreDeathTypes = []                                # Here you can add death sources that should provide no grave being generated if a player is killed by this source. 
@@ -43,6 +45,8 @@ onlyMurderer = false                                 # If set to true, will let 
 afterTime = 1                                        # If enableRobbing is set to true, this will decide after how long the grave can be robbed. This way the grave owner will sort of be on a timer to get back to their grave
 timeType = "HOURS"                                   # A time unit for the grave robbing timer (afterTime).
 robPriority = "INVENTORY"                            # Same effect as the normal priority config, except this is applied when robbing graves. This way your inventory can prioritize the grave inventory when the grave is yours, and otherwise just add the dead player's items to your inventory. Will sync with server
+tellRobber = true                                    # If you should get info about who robbed your grave (GUI and notification message)
+notifyWhenRobbed = true                              # If you should get a chat message when someone rob you grave
 
 # Configs that can determine if graves are on a timer and can despawn
 [graveSettings.graveDeletion]
@@ -74,10 +78,14 @@ inCustom = "minecraft:dirt"                          # What block should generat
 levelzXpInGraves = true                              # If levelz xp should be stored in graves. Levels are not stored
 levelzXpDropPercent = 100                            # How much of levelz xp should be kept of what you have
 claimRuleOverride = "CREATE_GRAVE"                   # What should happen when you die in a claimed area? Should you keep all your items? Should a grave spawn? Should all your items drop on the ground? Different options are CREATE_GRAVE, DROP_ITEMS, and KEEP_ITEMS.
+prioritiseTheGraveyardGraves = false                 # If true, the game will search for a nearby graveyard (from The Graveyard) to replace a grave there with your player grave
+graveyardSearchRadius = 10                           # Chunk radius that gets searched for a graveyard
+keepAllTrinkets = false                              # If true soulbound will be applied to your entire trinkets inventory, and not just specific items
 
 # This can also be refered to as client config since most of this is only used on the client. It will handle how graves render
 [graveSettings.graveRenderSettings]
 useRenderFeatures = true                             # If false, graves will use a static model. May be used if there are a lot of graves causing lag
+useSpecialBlockRenderer = true                       # If false, graves will use static model, but can still use other dynamic rendering such as skulls or text
 renderGraveSkull = true                              # If grave owners skull will be rendered on the grave or not
 renderGraveOwner = true                              # If grave owners name will be rendered on the grave or not
 textShadow = true                                    # If true, grave text will render with a "shadow"
@@ -85,6 +93,39 @@ adaptRenderer = false                                # If bottom grave layer sho
 glowingGrave = true                                  # If true on both client and server, graves will render completely white and through blocks when not close to the player. Distance can be configured
 glowMinDistance = 0                                  # Sets the radius of in which graves will now "glow", if it can "glow"
 glowMaxDistance = 10                                 # Render distance for glowing effect. You have to be this many blocks or closer for it to take effect
+
+# Here you can specify each text element for the GUIs which color the texts should have
+[graveSettings.graveRenderSettings.guiTextColors]
+graveSelectGraveLocation = 13369548                  # Grave selection GUI -> coordinates for each grave
+graveSelectItemSize = 204                            # Grave selection GUI -> amount of items in grave
+graveSelectLevelSize = 2725384                       # Grave selection GUI -> amount of levels in grave
+graveSelectTitle = 5592405                           # Grave selection GUI -> title of GUI (Graves of [player])
+graveSelectPageView = 30464                          # Grave selection GUI -> text displaying which page you're on
+graveSelectShowAvailableCheckbox = 7829367           # Grave selection GUI -> checkbox for showing available graves
+graveSelectShowClaimedCheckbox = 7829367             # Grave selection GUI -> checkbox for showing claimed graves
+graveSelectShowDestroyedCheckbox = 7829367           # Grave selection GUI -> checkbox for showing destroyed graves
+graveSelectShowStatusCheckbox = 7829367              # Grave selection GUI -> checkbox for showing availability status of graves
+graveViewLockGrave = 0                               # Single grave GUI -> lock grave button
+graveViewUnlockGrave = 0                             # Single grave GUI -> unlock grave button
+graveViewRestoreGrave = 0                            # Single grave GUI -> restore grave button
+graveViewDeleteGrave = 0                             # Single grave GUI -> delete grave button
+graveViewRobGrave = 0                                # Single grave GUI -> rob grave button
+graveViewGiveKey = 0                                 # Single grave GUI -> give grave key button
+graveViewDeathMessage = 11141120                     # Single grave GUI -> Title (death message)
+graveViewDeathDimension = 21956                      # Single grave GUI -> death dimension text
+graveViewCoordinates = 12255419                      # Single grave GUI -> grave coordinates
+graveViewModItemSize = 5592405                       # Single grave GUI -> amount of items in mod inventories
+graveViewLevelSize = 2725384                         # Single grave GUI -> amount of levels in grave
+claimedBy = 0                                        # Single grave GUI -> text saying who claimed/robbed the grave
+playerSelectPlayerName = 16384                       # Select a player GUI -> player name of each player
+playerSelectGraveCount = 5592405                     # Select a player GUI -> grave count of each player
+playerSelectTitle = 5592405                          # Select a player GUI -> title of GUI (Players with graves)
+playerSelectPageView = 30464                         # Select a player GUI -> page display
+playerSelectIncludeAvailableCheckbox = 7829367       # Select a player GUI -> include available graves checkbox
+playerSelectIncludeClaimedCheckbox = 7829367         # Select a player GUI -> include claimed graves checkbox
+playerSelectIncludeDestroyedCheckbox = 7829367       # Select a player GUI -> include destroyed graves checkbox
+playerSelectShowZeroCheckbox = 7829367               # Select a player GUI -> ignore players with 0 graves checkbox
+playerSelectSearchBar = 16777215                     # Select a player GUI -> search bar text
 
 # Config for the soulbound enchantment
 [utilitySettings.soulboundEnchant]
@@ -114,6 +155,11 @@ getFromGui = false                                   # If true, you can get a gr
 rebindable = false                                   # If true, graves keys are rebindable by sneaking and right clicking with the key in your main hand. When doing this they key will bind to your latest grave.
 graveKeySpecification = "PLAYER"                     # What scope the grave key will search in. Graves are either specific to one grave, a player, or all keys unlock all graves. Keys don't have to be changed when changing this config. Options available for this config are GRAVE, PLAYER, and ALL.
 
+# Grave compass that will point to you grave
+[utilitySettings.graveCompassSettings]
+receiveOnDeath = false                               # If players should receive grave compasses when they respawn. This is the only way of getting them
+tryDeleteOnClaim = true                              # If true, grave compasses in your inventory connected to the grave you claim will get removed
+
 # Config for enabling or disabling commands for everyone
 [commandToggles]
 coreCommandName = "yigd"                             # This will let you configure the root name of the command. For example you can change the command from /yigd restore to /graves restore
@@ -127,6 +173,11 @@ whitelist = true                                     # Enable the root command /
 whitelistAdd = true                                  # Enable the /yigd whitelist add [user] command. Will let you add players as whitelist or blacklist for who will cause graves to spawn when they die.
 whitelistRemove = true                               # Enable the /yigd whitelist remove [user] command. Will let you remove players as whitelist or blacklist for who will cause graves to spawn when they die.
 whitelistToggle = true                               # Enable the /yigd whitelist toggle command, which will toggle the list between a whitelist and a blacklist.
+
+# Configs for when things break
+[debugConfig]
+clearInventoryOnRespawn = false                      # If your inventory should clear when respawning. Can help if you have things you shouldn't have on you when you respawn. Could break som other mods features
+createGraveBeforeDeathMessage = false                # If graves should start generating before the death message is sent, trying to improve chances of the grave not gliching out, which has happened before
 ```
 <details>
 <summary>
@@ -266,6 +317,15 @@ Do note that "from" coordinates **must** be less than the "to" coordinates.
 `y_dependant` is a boolean to tell weather the Y coordinates should be taken into account. If there's a defined height to the override area.
 `world_id` is the minecraft ID that refers to whatever world you want the override to be active in
 
+## Misc
 
+### GUI World translations
+With this resource pack file you can change how dimensions are presented in GUIs. Resource pack file is located in `assets/yigd/texts/dim_names.json`.
+File structure:
+```json
+{
+  "minecraft:overworld": "The FOO",
+  "minecraft:the_nether": "The BAR"
+}
 
 If you have any further questions, you can join my [discord server](https://discord.gg/GyrfpAVH3Q), or find any alternative way of asking me
