@@ -206,8 +206,11 @@ The structure of the json should look something like this:
 ```json
 {
     "point2point": false,
+    "dimension": "minecraft:overworld",
+    "use_closest": false,
     "coordinates": [
         {
+            "for_player": "Notch"
             "direction": "NORTH",
             "x": 235,
             "y": 71,
@@ -231,6 +234,9 @@ The structure of the json should look something like this:
 ```
 Setting `point2point` to `true` will cause graves to generate on every empty block between the two first given coordinates. 
 Otherwise you can add as many coordinates as you want to generate as many graves in a graveyard as possible.
+The `dimension` is optional. By default it's set to overworld, but you could specify any other dimension, as long as they exist, for the graveyard to operate in.
+The `use_closest` is optional. By default it's set to false. When true, all coordinates will be searched for the closest one to the player. When using `point2point` this can take a moment, depending on the amount of blocks between those points.
+For each coordinate you can pass a `for_player` "parameter", which will whitelist this position for that player only. That player DOES NOT become blacklisted everywhere else
 The `direction` field is optional. If not included graves will generate the same direction as you were facing on death. The corresponding value can be any of `NORTH`, `WEST`, `SOUTH`, or `EAST`, and has to be in full capitals.
 
 ### Grave
