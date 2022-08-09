@@ -327,5 +327,16 @@ File structure:
   "minecraft:overworld": "The FOO",
   "minecraft:the_nether": "The BAR"
 }
+```
+
+### Permissions API
+Commands and what permissions are required to use the commands (or permission level 2)
+`/yigd moderate` - `yigd.command.moderate`
+`/yigd rob [user]` - `yigd.command.rob`
+`/yigd restore` - `yigd.command.restore`
+`/yigd grave [user]` - `yigd.command.view`
+`/yigd clear [user]` - `yigd.command.clear`
+`/yigd whitelist` - `yigd.command.whitelist`
+`yigd.command.delete` - Delete grave with GUI
 
 If you have any further questions, you can join my [discord server](https://discord.gg/GyrfpAVH3Q), or find any alternative way of asking me
