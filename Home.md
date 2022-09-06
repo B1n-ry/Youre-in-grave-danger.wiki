@@ -7,7 +7,7 @@ Config file located in `config/yigd.toml`
 # Here you can customize everything about the graves
 [graveSettings]
 generateGraves = true                                # Should graves generate or not?
-retrievalType = "ON_USE"                             # How should you retrieve your items? Options available are ON_USE, ON_SNEAK, ON_STAND, and ON_BREAK
+retrievalType = "ON_USE"                             # How should you retrieve your items? Options available are ON_USE, ON_SNEAK, ON_STAND, ON_BREAK, and ON_BREAK_OR_USE
 dropType = "IN_INVENTORY"                            # Where items from grave will end up. Options available are IN_INVENTORY and ON_GROUND
 dropPlayerHead = false                               # If true, players will drop their heads when killed, and they will end up in graves if they are not disabled
 dropGraveBlock = false                               # If true, the grave will drop as a block when you retrieve your items
@@ -19,6 +19,7 @@ priority = "GRAVE"                                   # What inventory should kee
 unlockableGraves = true                              # If enabled, players can unlock their graves for anyone to rob through the grave GUI.
 deleteEnchantments = ["minecraft:vanishing_curse"]   # Here you can specify which enchantments should be destroyed on death. Works without graves as well. Here you can add soulbound enchantments if they generate in both your inventory and grave.
 soulboundEnchantments = ["yigd:soulbound"]           # Here you can specify which enchantments should be kept after death. All enchantments will work
+removeSoulboundLevelOnDeath = false                  # If true, all soulbound enchantments will lose 1 level, and remove the enchantment if level 0 is reached
 voidSlots = []                                       # Here you specify which slots should never end up in your grave. These are integers and is set by their slot ID
 soulboundSlots = []                                  # Here you specify which slots will always carry the soulbound trait. These are integers and is set by their slot ID
 applyBindingCurse = true                             # If graves should detect and place curse of binding in your inventory in a balanced way
@@ -173,6 +174,7 @@ whitelist = true                                     # Enable the root command /
 whitelistAdd = true                                  # Enable the /yigd whitelist add [user] command. Will let you add players as whitelist or blacklist for who will cause graves to spawn when they die.
 whitelistRemove = true                               # Enable the /yigd whitelist remove [user] command. Will let you remove players as whitelist or blacklist for who will cause graves to spawn when they die.
 whitelistToggle = true                               # Enable the /yigd whitelist toggle command, which will toggle the list between a whitelist and a blacklist.
+coordinateToggle = true                              # Enable the /yigd coordinates command, which will print out in chat again the coordinates to your latest grave
 
 # Configs for when things break
 [debugConfig]
