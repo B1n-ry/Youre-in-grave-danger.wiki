@@ -8,7 +8,7 @@ Config file located in `config/yigd.toml`
 [graveSettings]
 generateGraves = true                                # Should graves generate or not?
 retrievalType = "ON_USE"                             # How should you retrieve your items? Options available are ON_USE, ON_SNEAK, ON_STAND, ON_BREAK, and ON_BREAK_OR_USE
-compactRetrieveItems = true                          # If enabled, items while being added to your inventory when claiming a grave will look for a slot the items can fit into, if their slot is occupied
+compactRetrieveItems = true                          # If enabled, items while being added to your inventory when claiming a grave will look for a slot the items can fit into, if their slot is occupied, instead of finding a new slot
 dropType = "IN_INVENTORY"                            # Where items from grave will end up. Options available are IN_INVENTORY and ON_GROUND
 dropPlayerHead = false                               # If true, players will drop their heads when killed, and they will end up in graves if they are not disabled
 dropGraveBlock = false                               # If true, the grave will drop as a block when you retrieve your items
