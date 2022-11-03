@@ -9,6 +9,7 @@ Config file located in `config/yigd.toml`
 generateGraves = true                                # Should graves generate or not?
 retrievalType = "ON_USE"                             # How should you retrieve your items? Options available are ON_USE, ON_SNEAK, ON_STAND, ON_BREAK, and ON_BREAK_OR_USE
 compactRetrieveItems = true                          # If enabled, items while being added to your inventory when claiming a grave will look for a slot the items can fit into, if their slot is occupied, instead of finding a new slot
+retrievalRequireShovel = false                       # Adds a touch of realism in that you can only open graves while holding a shovel
 dropType = "IN_INVENTORY"                            # Where items from grave will end up. Options available are IN_INVENTORY and ON_GROUND
 dropPlayerHead = false                               # If true, players will drop their heads when killed, and they will end up in graves if they are not disabled
 dropGraveBlock = false                               # If true, the grave will drop as a block when you retrieve your items
@@ -67,6 +68,16 @@ lossRangeFrom = 0                                    # Lower limit of how many i
 lossRangeTo = 5                                      # Upper limit of how many items/stacks can be tested for deletion. If less than the lower limit, the lower limit will always be tested. If not a random amount between lower and upper range will.
 percentChanceOfLoss = 100                            # When a item/stack is tested for deletion, this will decide the probability of the item being deleted. Default to 100% (always delete)
 
+# Will handle any potential entity spawning when looting a grave
+[graveSettings.randomSpawnSettings]
+percentSpawnChance = 0                               # How great the risk/chance should be of the entity spawning
+spawnEntity = "minecraft:zombie"                     # Which entity should spawn
+# spawnNbt will give your spawned entity NBT. You can use a few variable types within "${}" notations in this NBT string.
+# ${owner.name} will be replaced with grave owner's player name, ${owner.uuid} will be replaced with grave owner's UUID, ${looter.name} and ${looter.uuid} will be replaced with player name and UUID for the looting player.
+# You can also use ${item[i]} to get the item in grave owner's i:th slot (does not work with trinkets and other modded inventories), or alternatively you can write ${!item[i]} which is also replaced with the item in grave owner's i:th slot, but also removes that item from the grave.
+# By default it's 0 chance a zombie spawns with the dead player's head
+spawnNbt = "{ArmorItems:[{},{},{},{id:\"minecraft:player_head\",tag:{SkullOwner:\"${owner.name}\"},Count:1b}]}"
+
 # Will handle if a block should be placed under the grave in some occations and what block
 [graveSettings.blockUnderGrave]
 generateBlockUnder = true                            # If true, a block will generate as a support block under the grave if the block under the grave would match a block whitelist (defaulted to air, water, and lava)
@@ -74,6 +85,7 @@ inOverWorld = "minecraft:cobblestone"                # What block should generat
 inNether = "minecraft:soul_soil"                     # What block should generate under the grave in the nether. Depends on generateUnderBlock
 inTheEnd = "minecraft:end_stone"                     # What block should generate under the grave in the end. Depends on generateUnderBlock
 inCustom = "minecraft:dirt"                          # What block should generate under the grave in custom dimensions (dimensions that are neither the overworld, nether nor the end). Depends on generateUnderBlock
+generateWhenProtected = false                        # If block under should be generated when protected by any claim from a land claim mod, or by spawn protection
 
 # This config tab will let you configure how some mods will integrate with this mod
 [graveSettings.graveCompatConfig]
