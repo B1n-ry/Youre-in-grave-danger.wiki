@@ -76,7 +76,7 @@ spawnEntity = "minecraft:zombie"                     # Which entity should spawn
 # ${owner.name} will be replaced with grave owner's player name, ${owner.uuid} will be replaced with grave owner's UUID, ${looter.name} and ${looter.uuid} will be replaced with player name and UUID for the looting player.
 # You can also use ${item[i]} to get the item in grave owner's i:th slot (does not work with trinkets and other modded inventories), or alternatively you can write ${!item[i]} which is also replaced with the item in grave owner's i:th slot, but also removes that item from the grave.
 # By default it's 0 chance a zombie spawns with the dead player's head
-spawnNbt = "{ArmorItems:[{},{},{},{id:\"minecraft:player_head\",tag:{SkullOwner:\"${owner.name}\"},Count:1b}]}"
+spawnNbt = "{ArmorItems:[{},{},{},{id:"minecraft:player_head",tag:{SkullOwner:{Name:"${owner.name}",Id:"${owner.uuid}"}},Count:1b}]}"
 
 # Will handle if a block should be placed under the grave in some occations and what block
 [graveSettings.blockUnderGrave]
