@@ -3,7 +3,7 @@ This wiki is made for modpack makers and server admins and so on to get a greate
 
 ## Config file
 Config file located in `config/yigd.json`. This is meant to let you know what each config does. Since comments are illegal in json, this will not work to paste in your config file
-```json
+```json5
 {
   "inventoryConfig": {  // Configure everything you want about the player inventory on death
     "dropPlayerHead": false,  // Should the player drop their head? true/false
