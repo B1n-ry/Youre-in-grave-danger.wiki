@@ -76,7 +76,7 @@ Config file located in `config/yigd.json`. This is meant to let you know what ea
     "randomSpawn": {  // Sub-module for any entity to have a chance to spawn when looting a grave. Default is 0% chance of a zombie with the player head of the grave owner to spawn
       "percentSpawnChance": 0,  // Chance the entity will spawn
       "spawnEntity": "minecraft:zombie",  // Which entity might spawn
-      "spawnNbt": "{ArmorItems:[{},{},{},{id:\"minecraft:player_head\",tag:{SkullOwner:{Name:\"${name}\",Id:\"${uuid}\"}},Count:1b}]}"  // The nbt of entity. There exists custom arguments (see further below)
+      "spawnNbt": "{ArmorItems:[{},{},{},{id:\"minecraft:player_head\",tag:{SkullOwner:{Name:\"${owner.name}\",Id:\"${owner.uuid}\"}},Count:1b}]}"  // The nbt of entity. There exists custom arguments (see further below)
     },
     "generateOnLastGroundPos": false,  // If true, graves will generate where the player last touched ground, and not in the air if the player died mid-air
     "generationMaxDistance": {  // Radius of x, y, and z axis that will be searched for a viable place to generate grave (with filters according to useSoftBlockWhitelist and useStrictBlockBlacklist configs)
@@ -195,44 +195,72 @@ TODO: Explain randomSpawn NBT format, explain potion effect config format, expla
 
 <details>
 <summary>
-Damage sources
-</summary>
-Following are valid to write in <code>graveSettings.ignoreDeathTypes</code>
-
-<pre><code>inFire
-lightningBolt
-onFire
-lava
-hotFloor
-inWall
-cramming
-drown
-starve
-cactus
-fall
-flyIntoWall
-outOfWorld
-generic
-magic
-wither
-anvil
-fallingBlock
-dragonBreath
-dryout
-sweetBerryBush
-freeze
-fallingStalactite
-stalagmite</code></pre>
-</details>
-
-<details>
-<summary>
-Inventory slot IDs
+Inventory slot IDs (used for `vanishingSlots`, `soulboundSlots` and `dropOnGroundSlots` config)
 </summary>
 <pre>
 <img src="https://i.imgur.com/lTk0FQh.png" alt="inventory IDs"/>
 </pre>
 </details>
+
+<details>
+<summary>
+Damage sources (used for `ignoredDeathTypes` config)
+</summary>
+Following are valid to write in <code>graveSettings.ignoreDeathTypes</code>
+
+<pre><code>in_fire
+lightning_bolt
+on_fire
+lava
+hot_floor
+in_wall
+cramming
+drown
+starve
+cactus
+fall
+fly_into_wall
+out_of_world
+generic
+magic
+witherdragon_breath
+dry_out
+sweet_berry_bush
+freeze
+stalagmite
+falling_block
+falling_anvil
+falling_stalactite
+sting
+mob_attack
+mob_attack_no_aggro
+player_attack
+arrow
+trident
+mob_projectile
+fireworks
+fireball
+unattributed_fireball
+wither_skull
+thrown
+indirect_magic
+thorns
+explosion
+player_explosion
+sonic_boom
+bad_respawn_point
+outside_border
+generic_kill</code></pre>
+</details>
+
+<details>
+<summary>NBT custom arguments for `randomSpawn`->`spawnNbt` config</summary>
+<pre>
+Following key values will be replaced dynamically for respective values in the NBT:
+`${owner.name}` - Playername of grave owner
+`${owner.uuid}` - UUID of grave owner
+`${looter.name}` - Playername of grave looter
+`${looter.uuid}` - of grave looter
 
 
 ## Datapack tags
