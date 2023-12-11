@@ -194,22 +194,14 @@ TODO: Explain randomSpawn NBT format, explain potion effect config format, expla
 ---
 
 <details>
-<summary>
-
-Inventory slot IDs (used for `vanishingSlots`, `soulboundSlots` and `dropOnGroundSlots` config)
-
-</summary>
+<summary>Inventory slot IDs (used for <code>vanishingSlots</code>, <code>soulboundSlots</code> and <code>dropOnGroundSlots</code> config)</summary>
 <pre>
 <img src="https://i.imgur.com/lTk0FQh.png" alt="inventory IDs"/>
 </pre>
 </details>
 
 <details>
-<summary>
-
-Damage sources (used for `ignoredDeathTypes` config)
-
-</summary>
+<summary>Damage sources (used for <code>ignoredDeathTypes</code> config)</summary>
 
 <pre><code>in_fire
 lightning_bolt
@@ -257,11 +249,7 @@ generic_kill</code></pre>
 </details>
 
 <details>
-<summary>
-
-NBT custom arguments for `randomSpawn`->`spawnNbt` config
-
-</summary>
+<summary>NBT custom arguments for <code>randomSpawn</code>-><code>spawnNbt</code> config</summary>
 <pre>
 
 Following key values will be replaced dynamically for respective values in the NBT:
@@ -305,7 +293,7 @@ Following key values will be replaced dynamically for respective values in the N
 </details>
 
 <details>
-<summary>`extraItemDrops` example config</summary>
+<summary><code>extraItemDrops</code> example config</summary>
 <pre>
 
 This is an example of the `extraItemDrops` config
