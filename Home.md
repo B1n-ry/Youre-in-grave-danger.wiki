@@ -195,7 +195,9 @@ TODO: Explain randomSpawn NBT format, explain potion effect config format, expla
 
 <details>
 <summary>
+
 Inventory slot IDs (used for `vanishingSlots`, `soulboundSlots` and `dropOnGroundSlots` config)
+
 </summary>
 <pre>
 <img src="https://i.imgur.com/lTk0FQh.png" alt="inventory IDs"/>
@@ -204,9 +206,10 @@ Inventory slot IDs (used for `vanishingSlots`, `soulboundSlots` and `dropOnGroun
 
 <details>
 <summary>
+
 Damage sources (used for `ignoredDeathTypes` config)
+
 </summary>
-Following are valid to write in <code>graveSettings.ignoreDeathTypes</code>
 
 <pre><code>in_fire
 lightning_bolt
@@ -254,8 +257,13 @@ generic_kill</code></pre>
 </details>
 
 <details>
-<summary>NBT custom arguments for `randomSpawn`->`spawnNbt` config</summary>
+<summary>
+
+NBT custom arguments for `randomSpawn`->`spawnNbt` config
+
+</summary>
 <pre>
+
 Following key values will be replaced dynamically for respective values in the NBT:
 `${owner.name}` - Playername of grave owner
 `${owner.uuid}` - UUID of grave owner
@@ -264,12 +272,14 @@ Following key values will be replaced dynamically for respective values in the N
 
 `${item[i]}` - a NBT representation of the i'th item in the vanilla inventory part of the grave
 `${!item[i]}` - a NBT representation of the i'th item in the vanilla inventory part of the grave, but the same item will be deleted from grave
+
 </pre>
 </details>
 
 <details>
 <summary>Respawn Effects config example</summary>
 <pre>Following is an example of the respawn config being used to apply invisibility (1) and speed (2) to respawned players for 30 seconds (600 ticks)
+
 ```json5
 {
     ...
@@ -287,17 +297,21 @@ Following key values will be replaced dynamically for respective values in the N
             "showBubbles": false
         }
     ]
+    ...
 }
 ```
+
 </pre>
 </details>
 
 <details>
 <summary>`extraItemDrops` example config</summary>
 <pre>
+
 This is an example of the `extraItemDrops` config
 ```json5
 {
+    ...
     "extraItemDrops": [
         {
             "itemId": "minecraft:stick",  // Item ID
@@ -305,8 +319,12 @@ This is an example of the `extraItemDrops` config
             "itemNbt": "{Enchantments:[{id:\"minecraft:knockback\",lvl:5}]}"  // Item NBT (this has no custom arguments)
         }
     ]
+    ...
 }
 ```
+
+</pre>
+</details>
 
 ## Datapack tags
 Datapack files can be added with datapacks. If you want files to be loaded at all worlds I would suggest using kubejs, openloader or paxi, or any other mod that will add a global data/datapack folder
