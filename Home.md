@@ -260,8 +260,53 @@ Following key values will be replaced dynamically for respective values in the N
 `${owner.name}` - Playername of grave owner
 `${owner.uuid}` - UUID of grave owner
 `${looter.name}` - Playername of grave looter
-`${looter.uuid}` - of grave looter
+`${looter.uuid}` - UUID of grave looter
 
+`${item[i]}` - a NBT representation of the i'th item in the vanilla inventory part of the grave
+`${!item[i]}` - a NBT representation of the i'th item in the vanilla inventory part of the grave, but the same item will be deleted from grave
+</pre>
+</details>
+
+<details>
+<summary>Respawn Effects config example</summary>
+<pre>Following is an example of the respawn config being used to apply invisibility (1) and speed (2) to respawned players for 30 seconds (600 ticks)
+```json5
+{
+    ...
+    respawnEffects: [
+        {
+            "effectName": "minecraft:invisibility",  // Effect ID
+            "effectLevel": 1,  // Effect level. Must be 1 or more
+            "effectTime": 600,  // Effect time in ticks (there are 20 ticks in a second)
+            "showBubbles": false  // Should bubbles be visible?
+        },
+        {
+            "effectName": "minecraft:speed",
+            "effectLevel": 2,
+            "effectTime": 600,
+            "showBubbles": false
+        }
+    ]
+}
+```
+</pre>
+</details>
+
+<details>
+<summary>`extraItemDrops` example config</summary>
+<pre>
+This is an example of the `extraItemDrops` config
+```json5
+{
+    "extraItemDrops": [
+        {
+            "itemId": "minecraft:stick",  // Item ID
+            "count": 1,  // Item count
+            "itemNbt": "{Enchantments:[{id:\"minecraft:knockback\",lvl:5}]}"  // Item NBT (this has no custom arguments)
+        }
+    ]
+}
+```
 
 ## Datapack tags
 Datapack files can be added with datapacks. If you want files to be loaded at all worlds I would suggest using kubejs, openloader or paxi, or any other mod that will add a global data/datapack folder
