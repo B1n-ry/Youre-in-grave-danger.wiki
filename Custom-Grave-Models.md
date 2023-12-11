@@ -1,4 +1,5 @@
-> :warning: **This section is outdated. Most of the stuff written in here might still work, but some might not. Keep that in mind when looking here for info**
+> [!WARNING]
+> **This section is outdated. Most of the stuff written in here might still work, but some might not. Keep that in mind when looking here for info**
 
 # Custom Grave Model Resource Pack
 This page is built as a guide for how to make new grave models
