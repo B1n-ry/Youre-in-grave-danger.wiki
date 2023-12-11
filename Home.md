@@ -188,10 +188,6 @@ Config file located in `config/yigd.json`. This is meant to let you know what ea
   }
 }
 ```
-Wiki has been updated to this point. Following is still outdated
-TODO: Explain randomSpawn NBT format, explain potion effect config format, explain extra item on respawn config format
-
----
 
 <details>
 <summary>Inventory slot IDs (used for <code>vanishingSlots</code>, <code>soulboundSlots</code> and <code>dropOnGroundSlots</code> config)</summary>
@@ -271,7 +267,7 @@ Following key values will be replaced dynamically for respective values in the N
 ```json5
 {
     ...
-    respawnEffects: [
+    "respawnEffects": [
         {
             "effectName": "minecraft:invisibility",  // Effect ID
             "effectLevel": 1,  // Effect level. Must be 1 or more
@@ -315,29 +311,27 @@ This is an example of the `extraItemDrops` config
 </details>
 
 ## Datapack tags
-Datapack files can be added with datapacks. If you want files to be loaded at all worlds I would suggest using kubejs, openloader or paxi, or any other mod that will add a global data/datapack folder
+Datapack files can be added with datapacks. If you want files to be loaded in all worlds for a modpack or similar, I would suggest using kubejs, openloader or paxi, or any other mod that will add a global data/datapack folder
 
 ### Soft Whitelist
-This will define the whitelist of blocks used in `graveSettings.trySoft`. Located at `data/yigd/tags/blocks/soft_whitelist.json`. Used like a normal minecraft tag file
+This will define the whitelist of blocks used in `graveConfig.useSoftBlockWhitelist`. Located at `data/yigd/tags/blocks/replace_soft_whitelist.json`. Used like a normal minecraft tag file. Graves will prioritize blocks in this tag for valid spaces when generating, if the `useSoftBlockWhitelist` is set to true. If the block under a grave as it generates is in this tag, it will also be replaced for the "block under grave"-block (definied by configs)
 
 ### Replace blacklist
-This will define the blacklist of blocks used in `graveSettings.tryStrict`. Located at `data/yigd/tags/blocks/replace_blacklist.json`. Used like a normal minecraft tag file
-
-### Support Replace Whitelist
-This will define the whitelist of blocks used in `graveSettings.blockUnderGrave`. Located at `data/yigd/tags/blocks/support_replace_whitelist.json`. Used like a normal minecraft tag file
-
-### Force Item Slots
-This will define which items should try and lock to a specific armor slot. On death this will cause said item to be prioritized to the inventory slot it was last seen in.
-This will only work for armor slots and can be used with Cammie's Wearable Backpacks mod. (Any other items will work as well but this is the recommended use).
-Tag file can be found/edited at `data/yigd/tags/items/force_item_slot.json`
+This will define the blacklist of blocks used in `graveConfig.useStrictBlockBlacklist`. Located at `data/yigd/tags/blocks/replace_blacklist.json`. Used like a normal minecraft block tag file. Graves will try very hard to not generate where blocks with this block tag is placed, as long as `useStrictBlockBlacklist` is set to true.
 
 ### Soulbound Items
-If there are any items that should be using the soulbound trait at all times no matter enchantment, they can be added here. Tag can be found/edited at `data/yigd/tags/items/soulbound_item.json`
+If there are any items that should be using the soulbound trait at all times, no matter enchantment, they can be added here. Tag can be found/edited at `data/yigd/tags/items/natural_soulbound.json`
+
+### Vanishing Items
+If there are any items that should be using the vanishing curse trait at all times, no matter enchantment, they can be added here. Tag can be found/edited at `data/yigd/tags/items/natural_vanishing.json`
+
+### Grave Incompatible Items
+If you want some items to always drop on the ground, and never be possible to be added to graves, you can add these items in this item tag. Tag can be found/edited at `data/yigd/tags/items/grave_incompatible.json`
 
 ### Random Delete Blacklist
-If the config graveSettings.itemLoss is enabled, items in this tag will be unaffected by the random delete. Empty by default. To not lose too much valuables you can add these items here (shulker boxes, backpacks, and similar items). Tag can be found/edited at `data/yigd/tags/items/random_delete_blacklist.json`
+If the config graveSettings.itemLoss is enabled, items in this tag will be unaffected by the random item loss. Empty by default. To not lose too much valuables you can add container items here (shulker boxes, backpacks, and similar items). Tag can be found/edited at `data/yigd/tags/items/loss_immune.json`
 
-### Soulbound Blacklist
+### Soulbound Blacklist - NOT YET IMPLEMENTED
 Items in this tag can not get enchanted with the soulbound enchantment. Tag can be found/edited at `data/yigd/tags/items/soulbound_blacklist.json`
 
 ## Custom datapack files
@@ -390,11 +384,12 @@ Since resource packs does not work on servers, you can instead place your `grave
 If you want specific coordinates to override grave generation, you can add these areas in this file. 
 ```json
 {
+    "default_drop_rule": "PUT_IN_GRAVE",
     "values": [
         {
             "from": [100, 0, 100],
             "to": [300, 100, 300],
-            "place_graves": false,
+            "area_drop_rule": "KEEP",
             "y_dependant": false,
             "world_id": "minecraft:overworld"
         }
@@ -402,13 +397,19 @@ If you want specific coordinates to override grave generation, you can add these
     ]
 }
 ```
-Do note that "from" coordinates **must** be less than the "to" coordinates.
-`values` is the list/array of all the area overrides.
-`from` is the lesser coordinate
-`to` is the grater coordinate (x, y, and z must be grater than `from` x, y, and z)
-`place_graves` is a boolean to weather graves should be placed or not (if graves are disabled you can still generate graves by being in one of these areas where it's activated)
+`default_drop_rule` is the default drop rule that will take charge everywhere that is not a specially defined area
+`values` is the list/array of all the area overrides
+`from` is corner one, limiting the area
+`to` is corner two. Total area will be between corner 1 and 2 (`from` and `to`)
+`area_drop_rule` decide the new drop rule in this area. You can use PUT_IN_GRAVE, KEEP, DROP, or DESTROY
 `y_dependant` is a boolean to tell weather the Y coordinates should be taken into account. If there's a defined height to the override area.
 `world_id` is the minecraft ID that refers to whatever world you want the override to be active in
+
+---
+
+Wiki has been updated to this point. Following is still outdated
+
+---
 
 ## Misc
 
