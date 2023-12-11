@@ -2,199 +2,197 @@
 This wiki is made for modpack makers and server admins and so on to get a greater understanding of how to customize the mod to their liking
 
 ## Config file
-Config file located in `config/yigd.toml`
-```toml
-# Here you can customize everything about the graves
-[graveSettings]
-generateGraves = true                                # Should graves generate or not?
-retrievalType = "ON_USE"                             # How should you retrieve your items? Options available are ON_USE, ON_SNEAK, ON_STAND, ON_BREAK, and ON_BREAK_OR_USE
-compactRetrieveItems = true                          # If enabled, items while being added to your inventory when claiming a grave will look for a slot the items can fit into, if their slot is occupied, instead of finding a new slot
-retrievalRequireShovel = false                       # Adds a touch of realism in that you can only open graves while holding a shovel
-dropType = "IN_INVENTORY"                            # Where items from grave will end up. Options available are IN_INVENTORY and ON_GROUND
-dropPlayerHead = false                               # If true, players will drop their heads when killed, and they will end up in graves if they are not disabled
-dropGraveBlock = false                               # If true, the grave will drop as a block when you retrieve your items
-requireGraveItem = false                             # If true, graves won't generate on their own, but will be placed from the player inventory if there is one in the players inventory. Unless items will be dropped normally
-generateEmptyGraves = false                          # If true graves will generate even if player have no items equipped or any xp when they die. An empty grave will generate
-ignoreSpawnProtection = true                         # Should spawn protection be ignored when claiming/retrieving graves?
-deathInSpawnProtection = "CREATE_GRAVE"              # What should happen when you die in spawn protected areas? Should a grave generate, should your items drop on the ground or should they stay in your inventory on death? Options are DROP_ITEMS, CREATE_GRAVE and KEEP_ITEMS.
-priority = "GRAVE"                                   # What inventory should keep it's layout. Options available are GRAVE and INVENTORY. If set to INVENTORY, items will simply be added on top of existing inventory from grave. Will sync to server
-unlockableGraves = true                              # If enabled, players can unlock their graves for anyone to rob through the grave GUI.
-deleteEnchantments = ["minecraft:vanishing_curse"]   # Here you can specify which enchantments should be destroyed on death. Works without graves as well. Here you can add soulbound enchantments if they generate in both your inventory and grave.
-soulboundEnchantments = ["yigd:soulbound"]           # Here you can specify which enchantments should be kept after death. All enchantments will work
-removeSoulboundLevelOnDeath = false                  # If true, all soulbound enchantments will lose 1 level, and remove the enchantment if level 0 is reached
-voidSlots = []                                       # Here you specify which slots should never end up in your grave. These are integers and is set by their slot ID
-soulboundSlots = []                                  # Here you specify which slots will always carry the soulbound trait. These are integers and is set by their slot ID
-applyBindingCurse = true                             # If graves should detect and place curse of binding in your inventory in a balanced way
-useLastGroundPos = false                             # When true, graves will generate where the player last touched the ground (stood on a block)
-trySoft = false                                      # If true, grave will first try to generate based on a block whitelist (defaulted to air, water and lava). This way you will easier be able to retrieve your grave as it's not inclosed in a lot of blocks in case you suffocated in a wall to death
-trySoftApproach = "RADIUS"                           # How the trySoft config should operate. RADIUS: loop through blocks outwards from the death pos in all directions. CLOSEST_Y: loop through blocks both up and down along the y-axis, but same x and z values (closest block on the same y-axis). Y_UP: Find first possible position only going up from the death pos
-tryStrict = true                                     # If true, this will run if trySoft whitelist failed, or if it's disabled. Will place the grave on first best block that does not match any block in the blacklist (defaulted to only bedrock)
-replaceWhenClaimed = true                            # If enabled, when graves are looted the block the grave replaced will return in it's place.
-persistGraves = false                                # Graves don't disappear when claimed. Instead when clicking them after they've been claimed they tell you about the death (death message and death day). You can then mine the grave with silk touch to move it with it's nbt data
-blacklistDimensions = []                             # Here you add dimension IDs that graves are not allowed to spawn inside. You can find the dimension ID next to the dimension name in the top left of your F3 screen
-graveInVoid = true                                   # If true, you will not lose all your items when you fall into the void. If false, your grave will simply not generate when you fall out of the world (grave will still generate with kill command)
-ignoreDeathTypes = []                                # Here you can add death sources that should provide no grave being generated if a player is killed by this source. 
-graveSpawnHeight = 2                                 # When you fall into the void and if graveInVoid is set to true, this will decide which y level your grave will attempt to spawn at
-lastResort = "DROP_ITEMS"                            # If both trySoft and tryStrict will fail, or are disabled, this will decide what will happen to your items. Options available are DROP_ITEMS and SET_GRAVE (where the grave will replace whatever block you died at with a grave, no matter where you died)
-putXpInGrave = true                                  # If false, XP will drop outside the grave, and the grave itself will contain no XP
-defaultXpDrop = false                                # If true, the XP dropped will follow the same rules as vanilla XP drops
-xpDropPercent = 50                                   # If defaultXpDrop is false, this will decide how many percent of your old XP you'll get back. Works with graves disabled as well.
-tellDeathPos = true                                  # If the mod should tell players where their grave was generated
-maxGraveBackups = 50                                 # How many graves can be backed up per player. This is not the max amount of graves in the world of a player, just as many as the grave GUI will allow you to see, and you can restore/rob with commands
-
-# Configs that will handle grave robbing mechanic
-[graveSettings.graveRobbing]
-enableRobbing = true                                 # If set to true, graves can not only be retrieved by grave owner, but also other players
-onlyMurderer = false                                 # If set to true, will let the killer of the player be able to rob the grave. enableRobbing must be set to true for this to work
-afterTime = 1                                        # If enableRobbing is set to true, this will decide after how long the grave can be robbed. This way the grave owner will sort of be on a timer to get back to their grave
-timeType = "HOURS"                                   # A time unit for the grave robbing timer (afterTime).
-robPriority = "INVENTORY"                            # Same effect as the normal priority config, except this is applied when robbing graves. This way your inventory can prioritize the grave inventory when the grave is yours, and otherwise just add the dead player's items to your inventory. Will sync with server
-tellRobber = true                                    # If you should get info about who robbed your grave (GUI and notification message)
-notifyWhenRobbed = true                              # If you should get a chat message when someone rob you grave
-
-# Configs that can determine if graves are on a timer and can despawn
-[graveSettings.graveDeletion]
-canDelete = false                                    # If true, graves will despawn after [afterTime] [timeType] (Defaulted to 1 hour)
-afterTime = 1                                        # Time until grave will despawn. Measured in [tymeType]
-timeType = "HOURS"                                   # Time unit used by afterTime to decide how long until graves despawn
-dropInventory = false                                # If true, grave will drop it's inventory/contents when expiring
-
-# Will handle possible items from being deleted from the grave on death.
-[graveSettings.itemLoss]
-enableLoss = false                                   # If true, items can be destroyed from the grave
-ignoreSoulboundItems = true                          # If true, soulbound items will not be tested for deletion. If false they will
-affectStacks = false                                 # If true, entire stacks will be cleared. If false, only one item will disappear
-usePercentRange = false                              # If true, range of items tested for deletion will be based on a percentage of slots in your inventory with items in them. Not total amount of items
-lossRangeFrom = 0                                    # Lower limit of how many items/stacks can be tested for deletion
-lossRangeTo = 5                                      # Upper limit of how many items/stacks can be tested for deletion. If less than the lower limit, the lower limit will always be tested. If not a random amount between lower and upper range will.
-percentChanceOfLoss = 100                            # When a item/stack is tested for deletion, this will decide the probability of the item being deleted. Default to 100% (always delete)
-
-# Will handle any potential entity spawning when looting a grave
-[graveSettings.randomSpawnSettings]
-percentSpawnChance = 0                               # How great the risk/chance should be of the entity spawning
-spawnEntity = "minecraft:zombie"                     # Which entity should spawn
-# spawnNbt will give your spawned entity NBT. You can use a few variable types within "${}" notations in this NBT string.
-# ${owner.name} will be replaced with grave owner's player name, ${owner.uuid} will be replaced with grave owner's UUID, ${looter.name} and ${looter.uuid} will be replaced with player name and UUID for the looting player.
-# You can also use ${item[i]} to get the item in grave owner's i:th slot (does not work with trinkets and other modded inventories), or alternatively you can write ${!item[i]} which is also replaced with the item in grave owner's i:th slot, but also removes that item from the grave.
-# By default it's 0 chance a zombie spawns with the dead player's head
-spawnNbt = "{ArmorItems:[{},{},{},{id:\"minecraft:player_head\",tag:{SkullOwner:{Name:\"${owner.name}\",Id:\"${owner.uuid}\"}},Count:1b}]}"
-
-# Will handle if a block should be placed under the grave in some occations and what block
-[graveSettings.blockUnderGrave]
-generateBlockUnder = true                            # If true, a block will generate as a support block under the grave if the block under the grave would match a block whitelist (defaulted to air, water, and lava)
-inOverWorld = "minecraft:cobblestone"                # What block should generate under the grave in the overworld. Depends on generateUnderBlock
-inNether = "minecraft:soul_soil"                     # What block should generate under the grave in the nether. Depends on generateUnderBlock
-inTheEnd = "minecraft:end_stone"                     # What block should generate under the grave in the end. Depends on generateUnderBlock
-inCustom = "minecraft:dirt"                          # What block should generate under the grave in custom dimensions (dimensions that are neither the overworld, nether nor the end). Depends on generateUnderBlock
-generateWhenProtected = false                        # If block under should be generated when protected by any claim from a land claim mod, or by spawn protection
-
-# This config tab will let you configure how some mods will integrate with this mod
-[graveSettings.graveCompatConfig]
-levelzXpInGraves = true                              # If levelz xp should be stored in graves. Levels are not stored
-levelzXpDropPercent = 100                            # How much of levelz xp should be kept of what you have
-claimRuleOverride = "CREATE_GRAVE"                   # What should happen when you die in a claimed area? Should you keep all your items? Should a grave spawn? Should all your items drop on the ground? Different options are CREATE_GRAVE, DROP_ITEMS, and KEEP_ITEMS.
-prioritiseTheGraveyardGraves = false                 # If true, the game will search for a nearby graveyard (from The Graveyard) to replace a grave there with your player grave
-graveyardSearchRadius = 10                           # Chunk radius that gets searched for a graveyard
-keepAllTrinkets = false                              # If true soulbound will be applied to your entire trinkets inventory, and not just specific items
-
-# This can also be refered to as client config since most of this is only used on the client. It will handle how graves render
-[graveSettings.graveRenderSettings]
-useRenderFeatures = true                             # If false, graves will use a static model. May be used if there are a lot of graves causing lag
-useSpecialBlockRenderer = true                       # If false, graves will use static model, but can still use other dynamic rendering such as skulls or text
-renderGraveSkull = true                              # If grave owners skull will be rendered on the grave or not
-renderGraveOwner = true                              # If grave owners name will be rendered on the grave or not
-textShadow = true                                    # If true, grave text will render with a "shadow"
-adaptRenderer = false                                # If bottom grave layer should be cloaked by the texture of the block under the grave. If the block is transparent, it'll act as an overlay texture. Else it'll look like the texture's replaced
-glowingGrave = true                                  # If true on both client and server, graves will render completely white and through blocks when not close to the player. Distance can be configured
-glowMinDistance = 0                                  # Sets the radius of in which graves will now "glow", if it can "glow"
-glowMaxDistance = 10                                 # Render distance for glowing effect. You have to be this many blocks or closer for it to take effect
-
-# Here you can specify each text element for the GUIs which color the texts should have
-[graveSettings.graveRenderSettings.guiTextColors]
-graveSelectGraveLocation = 13369548                  # Grave selection GUI -> coordinates for each grave
-graveSelectItemSize = 204                            # Grave selection GUI -> amount of items in grave
-graveSelectLevelSize = 2725384                       # Grave selection GUI -> amount of levels in grave
-graveSelectTitle = 5592405                           # Grave selection GUI -> title of GUI (Graves of [player])
-graveSelectPageView = 30464                          # Grave selection GUI -> text displaying which page you're on
-graveSelectShowAvailableCheckbox = 7829367           # Grave selection GUI -> checkbox for showing available graves
-graveSelectShowClaimedCheckbox = 7829367             # Grave selection GUI -> checkbox for showing claimed graves
-graveSelectShowDestroyedCheckbox = 7829367           # Grave selection GUI -> checkbox for showing destroyed graves
-graveSelectShowStatusCheckbox = 7829367              # Grave selection GUI -> checkbox for showing availability status of graves
-graveViewLockGrave = 0                               # Single grave GUI -> lock grave button
-graveViewUnlockGrave = 0                             # Single grave GUI -> unlock grave button
-graveViewRestoreGrave = 0                            # Single grave GUI -> restore grave button
-graveViewDeleteGrave = 0                             # Single grave GUI -> delete grave button
-graveViewRobGrave = 0                                # Single grave GUI -> rob grave button
-graveViewGiveKey = 0                                 # Single grave GUI -> give grave key button
-graveViewDeathMessage = 11141120                     # Single grave GUI -> Title (death message)
-graveViewDeathDimension = 21956                      # Single grave GUI -> death dimension text
-graveViewCoordinates = 12255419                      # Single grave GUI -> grave coordinates
-graveViewModItemSize = 5592405                       # Single grave GUI -> amount of items in mod inventories
-graveViewLevelSize = 2725384                         # Single grave GUI -> amount of levels in grave
-claimedBy = 0                                        # Single grave GUI -> text saying who claimed/robbed the grave
-playerSelectPlayerName = 16384                       # Select a player GUI -> player name of each player
-playerSelectGraveCount = 5592405                     # Select a player GUI -> grave count of each player
-playerSelectTitle = 5592405                          # Select a player GUI -> title of GUI (Players with graves)
-playerSelectPageView = 30464                         # Select a player GUI -> page display
-playerSelectIncludeAvailableCheckbox = 7829367       # Select a player GUI -> include available graves checkbox
-playerSelectIncludeClaimedCheckbox = 7829367         # Select a player GUI -> include claimed graves checkbox
-playerSelectIncludeDestroyedCheckbox = 7829367       # Select a player GUI -> include destroyed graves checkbox
-playerSelectShowZeroCheckbox = 7829367               # Select a player GUI -> ignore players with 0 graves checkbox
-playerSelectSearchBar = 16777215                     # Select a player GUI -> search bar text
-
-# Config for the soulbound enchantment
-[utilitySettings.soulboundEnchant]
-enabled = true                                       # If true the enchantment will be registered
-isTreasure = false                                   # If true enchantment will behave like mending
-villagerTrade = true                                 # If enchantment will be offered randomly by librarians
-tableAndLoot = false                                 # If enchantment should be used randomly enchanting loot items, or end up in the enchantment table
-
-#Config for the deathsight enchantment
-[utilitySettings.deathSightEnchant]
-enabled = false                                      # If  true, the mod will load with a helmet enchantment which will make all graves always render with the glowing effect.
-isTreasure = true                                    # If true enchantment will behave like mending
-villagerTrade = true                                 # If enchantment will be offered randomly by librarians
-tableAndLoot = true                                  # If enchantment should be used randomly enchanting loot items, or end up in the enchantment table
-
-# Configs for the scroll item. By default it will not be loaded
-[utilitySettings.scrollItem]
-scrollType = "DISABLED"                              # What scroll type should be used. DISABLED: the item will not be registred. INFO_SCROLL: The scroll will give info about your grave. SCROLL_OF_RETURN: The scroll will teleport you back to your grave
-retrieveOnRespawn = true                             # Weather or not the scroll should be given to you when you respawn (after you died)
-
-# These configs will let you configure an optional grave key feature. By default this item won't be loaded into the game
-[utilitySettings.graveKeySettings]
-enableKeys = false                                   # If grave keys should be loaded when game loads.
-alwaysRequire = false                                # If this is enabled graves will not care who you are, only that you have a correct key
-retrieveOnRespawn = true                             # If true you'll receive a grave key when you respawn that can unlock your latest grave
-getFromGui = false                                   # If true, you can get a grave key from the grave GUI
-rebindable = false                                   # If true, graves keys are rebindable by sneaking and right clicking with the key in your main hand. When doing this they key will bind to your latest grave.
-graveKeySpecification = "PLAYER"                     # What scope the grave key will search in. Graves are either specific to one grave, a player, or all keys unlock all graves. Keys don't have to be changed when changing this config. Options available for this config are GRAVE, PLAYER, and ALL.
-
-# Grave compass that will point to you grave
-[utilitySettings.graveCompassSettings]
-receiveOnDeath = false                               # If players should receive grave compasses when they respawn. This is the only way of getting them
-tryDeleteOnClaim = true                              # If true, grave compasses in your inventory connected to the grave you claim will get removed
-
-# Config for enabling or disabling commands for everyone
-[commandToggles]
-coreCommandName = "yigd"                             # This will let you configure the root name of the command. For example you can change the command from /yigd restore to /graves restore
-retrieveGrave = true                                 # Enable the /yigd restore command
-robGrave = true                                      # Enable the /yigd rob command
-selfView = true                                      # Enable the /yigd grave command for non OPs (same behaviour as /yigd)
-adminView = true                                     # Enable the /yigd grave [user] command for OPs
-moderateGraves = true                                # Enable the /yigd moderate command
-clearGraveBackups = true                             # Enable the /yigd clear command, which remove all backup graves from that player
-whitelist = true                                     # Enable the root command /yigd whitelist
-whitelistAdd = true                                  # Enable the /yigd whitelist add [user] command. Will let you add players as whitelist or blacklist for who will cause graves to spawn when they die.
-whitelistRemove = true                               # Enable the /yigd whitelist remove [user] command. Will let you remove players as whitelist or blacklist for who will cause graves to spawn when they die.
-whitelistToggle = true                               # Enable the /yigd whitelist toggle command, which will toggle the list between a whitelist and a blacklist.
-coordinateToggle = true                              # Enable the /yigd coordinates command, which will print out in chat again the coordinates to your latest grave
-
-# Configs for when things break
-[debugConfig]
-clearInventoryOnRespawn = false                      # If your inventory should clear when respawning. Can help if you have things you shouldn't have on you when you respawn. Could break som other mods features
-createGraveBeforeDeathMessage = false                # If graves should start generating before the death message is sent, trying to improve chances of the grave not gliching out, which has happened before
+Config file located in `config/yigd.json`. This is meant to let you know what each config does. Since comments are illegal in json, this will not work to paste in your config file
+```json
+{
+  "inventoryConfig": {  // Configure everything you want about the player inventory on death
+    "dropPlayerHead": false,  // Should the player drop their head? true/false
+    "itemLoss": {  // Configure the possibility to lose items
+      "enabled": false,  // Enable sub-module
+      "affectStacks": false,  // If true, entire stacks will vanish. If false, single items in these stacks will vanish
+      "usePercentRange": true,  // If true, range (defined below) will be a percentage of the player inventory. If false, range will be a total number of items/stacks lost (depending on config)
+      "lossRangeFrom": 0,  // Lower bound of loss range
+      "lossRangeTo": 100,  // Upper bound of loss range
+      "percentChanceOfLoss": 50,  // For each selected item, what is the chance (in percent) of the item vanishing?
+      "canLoseSoulbound": false  // If false, soulbound can't be affected by the item loss mechanic
+    },
+    "vanishingEnchantments": [  // List of all enchantments that will have a "vanishing" trait, like the curse of vanishing vanilla enchantment
+      "minecraft:vanishing_curse"
+    ],
+    "soulboundEnchantments": [  // List of all enchantments that will have a "soulbound" trait, meaning items with this enchantment will not be dropped on death, and you keep them when you respawn
+      "yigd:soulbound"
+    ],
+    "loseSoulboundLevelOnDeath": false,  // If true, soulbound levels will decrease when dying
+    "vanishingSlots": [],  // List of slots in your inventory (IDs for vanilla inventory will be 0-40) in which items will always be deleted on death
+    "soulboundSlots": [],  // List of slots in your inventory (IDs for vanilla inventory will be 0-40) in which items are always kept on respawn
+    "dropOnGroundSlots": []  // List of slots in your inventory (IDs for vanilla inventory will be 0-40) in which items will always drop on ground (instead of ending up in a grave if the grave config component would be enabled)
+  },
+  "expConfig": {  // Configure everything you want about player XP on death
+    "dropBehaviour": "VANILLA",  // XP drops with vanilla mechanics, with at most 100 XP points (takes you roughly to level 7 from no XP). Can be either VANILLA or PERCENTAGE. When PERCENTAGE, the dropPercentage config will decide how much is dropped.
+    "dropPercentage": 50,  // How much of your XP that will drop. All other XP will be gone. Requires dropBehaviour to be set to PERCENTAGE to work
+    "keepPercentage": 0  // How much OF YOUR STORED XP should be kept on respawn
+  },
+  "graveConfig": {  // Configure your graves any way you want
+    "enabled": true,  // Are graves enabled? Configs outside graveConfig will still work when this module is disabled
+    "storeItems": true,  // Should items be stored in the grave?
+    "storeXp": true,  // Should XP be stored in the grave?
+    "informGraveLocation": true,  // Should players receive a message when they respawn, telling them where their last grave is located?
+    "requireItem": false,  // If true, graves will not generate unless an item (from requiredItem config) is in inventory
+    "requiredItem": "yigd:grave",  // Decides what item is required for a grave to spawn (requires "requireItem" config to work)
+    "requireShovelToLoot": false,  // If true, you will not be able to loot a grave unless you have a shovel
+    "retrieveMethods": {  // What methods can be used in order to retrieve/loot graves
+      "onClick": true,  // Graves can be looted by right-clicking them
+      "onBreak": false, // Graves can be looted by breaking them
+      "onSneak": false, // Graves can be looted by sneaking on top of them
+      "onStand": false // Graves can be looted by standing on top of them
+    },
+    "mergeStacksOnRetrieve": true,  // Should stacks in your inventory merge with stacks in the grave? For example, if false, if you have 22 planks in the grave, and 15 in your inventory, you will get two stacks of 15 respectively 22 planks after looting the grave. If true, you'll get one stack with 37 planks
+    "dropOnRetrieve": "IN_INVENTORY",  // Can be IN_INVENTORY (fills your inventory as much as possible with grave items) or ON_GROUND (drops all items from grave on the ground). 
+    "dropGraveBlock": false,  // If true, a grave block will be dropped when looting a grave
+    "generateEmptyGraves": false,  // If false, a grave will not generate unless there are something that the grave should contain
+    "overrideSpawnProtection": true,  // If true, you will be able to override spawn protection for grave blocks (exclusively)
+    "claimPriority": "GRAVE",  // Which layout should be prioritized when claiming your own grave. Can be GRAVE (layout from death prioritized) or INVENTORY (current inventory layout prioritized). This config will sync across servers for players, meaning players can have different personalized priorities.
+    "graveRobbing": {  // Sub-module for grave robbing (looting graves that is not your own)
+      "enabled": true,  // Enable sub-module
+      "onlyMurderer": false,  // Only allow the killer of the player to loot the grave
+      "afterTime": 1,  // Decides together with timeUnit, after how long the grave is robbable
+      "timeUnit": "HOURS",  // Decides together with afterTime, after how long the grave is robbable
+      "robPriority": "INVENTORY",  // Which layout should be prioritized when claiming your own grave. Can be GRAVE (layout from death prioritized) or INVENTORY (current inventory layout prioritized). This config will sync across servers for players, meaning players can have different personalized priorities.
+      "notifyWhenRobbed": true,  // Notify grave owner when a grave is robbed (if player is offline they will be notified when they log back on)
+      "tellWhoRobbed": true  // Notify grave owner who robbed their grave (if player is offline they will be notified when they log back on)
+    },
+    "graveTimeout": {  // Sub-module for configuring grave timouts, which will remove the grave after some time
+      "enabled": false,  // Enable sub-module
+      "afterTime": 5,  // Decides together with timeUnit, after how long the grave will disappear
+      "timeUnit": "HOURS",  // Decides together with afterTime, after how long the grave will disappear
+      "dropContentsOnTimeout": true  // If false, all items will vanish with the grave. If true they will drop where the grave previously was
+    },
+    "treatBindingCurse": true,  // If true, graves will not force curse of binding from a grave onto you, nor will remove curse of vanishing from your current equipment when looting a grave with armor in that slot (assuming the priorities would otherwise grant that)
+    "generateGraveInVoid": true,  // Generate a grave when the player falls into the void or not
+    "lowestGraveY": 3,  // Lowest Y the grave can generate RELATIVE TO MINIMUM Y VALUE IN CURRENT WORLD. In the overworld (with minimum y=-64, graves would generate as lowest at y=-61, but in the end with minimal y=0, graves would generate as lowest at y=3)
+    "generateOnlyWithinBorder": true,  // If false graves are allowed to generate outside the world border
+    "ignoredDeathTypes": [],  // Damage sources/death types that will prevent graves from spawning, if they are the source of the player dying
+    "unlockable": true,  // If true, graves can be unlocked (most notably through GUI reached with commands)
+    "randomSpawn": {  // Sub-module for any entity to have a chance to spawn when looting a grave. Default is 0% chance of a zombie with the player head of the grave owner to spawn
+      "percentSpawnChance": 0,  // Chance the entity will spawn
+      "spawnEntity": "minecraft:zombie",  // Which entity might spawn
+      "spawnNbt": "{ArmorItems:[{},{},{},{id:\"minecraft:player_head\",tag:{SkullOwner:{Name:\"${name}\",Id:\"${uuid}\"}},Count:1b}]}"  // The nbt of entity. There exists custom arguments (see further below)
+    },
+    "generateOnLastGroundPos": false,  // If true, graves will generate where the player last touched ground, and not in the air if the player died mid-air
+    "generationMaxDistance": {  // Radius of x, y, and z axis that will be searched for a viable place to generate grave (with filters according to useSoftBlockWhitelist and useStrictBlockBlacklist configs)
+      "x": 5,
+      "y": 5,
+      "z": 5
+    },
+    "useSoftBlockWhitelist": false,  // If true, grave will first try to generate only where a block in the block tag replace_soft_whitelist is located
+    "useStrictBlockBlacklist": true,  // If true, grave will first try to generate only where a block in the block tag keep_strict_blacklist is NOT located
+    "replaceOldWhenClaimed": true,  // Replace the block that was previously occupying the grave's block position, before the grave spawned, when the grave is claimed
+    "persistentGraves": {  // Sub-module for having graves stay in the world after retrieving them. When clicking on these graves they will instead show info about the death, and can be mined with silk touch to be moved
+      "enabled": false,  // Enable sub-module
+      "showDeathDay": true,  // Show which in game day player died on
+      "showDeathIrlTime": true,  // Show which IRL time player died on
+      "useAmPm": true  // Use dumb american time system (I hate that I let true be the standard)
+    },
+    "dimensionBlacklist": [],  // List of dimensions where graves can not generate (example: ["minecraft:the_nether"])
+    "blockUnderGrave": {  // Customize the block generated under the grave, if it was previously an air block
+      "enabled": true,  // Enable sub-module
+      "blockInDimensions": [  // List of dimensions and block in said dimension
+        {
+          "key": "minecraft:overworld",  // Dimension ID
+          "value": "minecraft:cobblestone"  // Block ID
+        },
+        {
+          "key": "minecraft:the_nether",
+          "value": "minecraft:soul_soil"
+        },
+        {
+          "key": "minecraft:the_end",
+          "value": "minecraft:end_stone"
+        },
+        {
+          "key": "misc",
+          "value": "minecraft:dirt"
+        }
+      ],
+      "generateOnProtectedLand": false  // If you're playing with land claim mods, this can prevent blocks under the graves from generating (preventing griefing)
+    },
+    "sellOutOfflinePeople": false,  // Broadcast messages when players log off, where their last unclaimed grave is located, allowing people to rob it more easily
+    "maxBackupsPerPerson": 50,  // Max amount of graves for each person. When this number is reached, old graves start getting deleted
+    "dropFromOldestWhenDeleted": true  // If true, graves being deleted due to too many graves, will drop their contents before vanishing
+  },
+  "respawnConfig": {  // Module controlling everything you want about respawning
+    "respawnEffects": [],  // Effects applied to player when respawning. See further below for format
+    "respawnHealth": 20,  // Amount of health applied to player when respawning. If less than or equal to 0, health is not touched by the mod on respawn
+    "resetHunger": true,  // If true, hunger won't be replenished when dying and respawning
+    "respawnHunger": 20,  // Requires resetHunger to be false. Set hunger value on respawn
+    "resetSaturation": true,  // If true, saturation won't be replenished when dying and respawning
+    "respawnSaturation": 20.0,  // Requires resetSaturation to be false. Set saturation value on respawn
+    "extraItemDrops": []  // Extra items received on respawn (every time). See further down for format
+  },
+  "compatConfig": {  // Module for configuring compatibilities with other mods
+    "standardDropRuleInClaim": "PUT_IN_GRAVE",  // Standard drop rule for all items when dying in a claimed area. Can be PUT_IN_GRAVE (attempt to put in grave if enabled, overwritten by every other drop rule in special cases), DROP (drop the items on the ground, not overwritten), KEEP (keep the items when respawning, not overwritten), and DESTROY (deleting the items, not overwritten.
+    "enableInventorioCompat": true,  // Enable inventorio compatibility
+    "defaultInventorioDropRule": "PUT_IN_GRAVE",  // Standard drop rule for all items in inventorio inventory. Can be PUT_IN_GRAVE (attempt to put in grave if enabled, overwritten by every other drop rule in special cases), DROP (drop the items on the ground, not overwritten), KEEP (keep the items when respawning, not overwritten), and DESTROY (deleting the items, not overwritten.
+    "enableLevelzCompat": true,  // Enable LevelZ compatibility
+    "defaultLevelzDropRule": "PUT_IN_GRAVE",  // Default drop rule for LevelZ XP. Can be PUT_IN_GRAVE (attempt to put in grave if enabled, overwritten by every other drop rule in special cases), DROP (drop the items on the ground, not overwritten), KEEP (keep the items when respawning, not overwritten), and DESTROY (deleting the items, not overwritten.
+    "enableNumismaticOverhaulCompat": true,  // Enable numismatic overhaul compatibility
+    "defaultNumismaticDropRule": "PUT_IN_GRAVE",  // Default drop rule for numismatic overhaul coins. Can be PUT_IN_GRAVE (attempt to put in grave if enabled, overwritten by every other drop rule in special cases), DROP (drop the items on the ground, not overwritten), KEEP (keep the items when respawning, not overwritten), and DESTROY (deleting the items, not overwritten.
+    "enableOriginsInventoryCompat": true,  // Enable origins class inventory compatibility
+    "defaultOriginsDropRule": "PUT_IN_GRAVE",  // Default drop rule from origins classes' inventories. Can be PUT_IN_GRAVE (attempt to put in grave if enabled, overwritten by every other drop rule in special cases), DROP (drop the items on the ground, not overwritten), KEEP (keep the items when respawning, not overwritten), and DESTROY (deleting the items, not overwritten.
+    "enableTravelersBackpackCompat": true,  // Enable travelers backpack compatibility
+    "defaultTravelersBackpackDropRule": "PUT_IN_GRAVE",  // Default drop rule for travelers backpack's backpack. Can be PUT_IN_GRAVE (attempt to put in grave if enabled, overwritten by every other drop rule in special cases), DROP (drop the items on the ground, not overwritten), KEEP (keep the items when respawning, not overwritten), and DESTROY (deleting the items, not overwritten.
+    "enableTrinketsCompat": true,  // Enable trinkets compatibility
+    "defaultTrinketsDropRule": "PUT_IN_GRAVE"  // Standard drop rule for trinkets. Can be PUT_IN_GRAVE (attempt to put in grave if enabled, overwritten by every other drop rule in special cases), DROP (drop the items on the ground, not overwritten), KEEP (keep the items when respawning, not overwritten), and DESTROY (deleting the items, not overwritten.
+  },
+  "commandConfig": {  // Configure commands
+    "mainCommand": "yigd",  // What the base command should be. Recommended to keep as "yigd" as anything else might confuse users. Perfectly fine to change if you want though
+    "basePermissionLevel": 0,  // Permission level to execute the base command (default: /yigd)
+    "viewLatestPermissionLevel": 0,  // Permission level to execute the "view latest" command (default: /yigd latest)
+    "viewSelfPermissionLevel": 0,  // Permission level to execute the "view self" command (default: /yigd grave)
+    "viewUserPermissionLevel": 2,  // Permission level to execute the "view user" command (default: /yigd grave [user])
+    "viewAllPermissionLevel": 2,  // Permission level to execute the "view all" command (default: /yigd moderate)
+    "restorePermissionLevel": 2,  // Permission level to execute the "restore" command (default: /yigd restore [user, optional] [position, optional])
+    "robPermissionLevel": 2,  // Permission level to execute the "rob" command (default: /yigd rob [user/grave id, optional])
+    "whitelistPermissionLevel": 3,  // Permission level to execute the "whitelist" command (default: /yigd whitelist add/remove [user] OR /yigd whitelist toggle)
+    "deletePermissionLevel": 3,  // Permission level to execute the "delete" command (only accessible through GUI)
+    "unlockPermissionLevel": 0  // Permission level to unlock graves (only accessible through GUI)
+  },
+  "graveRendering": {  // Customize your rendering of the graves
+    "useCustomFeatureRenderer": true,  // If true, grave is rendered dynamically, instead of statically (with a baked model). Required for all other configs in this module
+    "useSkullRenderer": true,  // Render skulls on graves (if they have skulls on them)
+    "useTextRenderer": true,  // Render text on graves (if they has text)
+    "adaptRenderer": false,  // If true, ground layer of grave will take the texture of the block under the grave
+    "useGlowingEffect": true,  // If true, your graves will appear with a border like the glowing effect, while within glowingDistance blocks of the grave
+    "glowingDistance": 15  // How far away the glowing effect will render for you (requires useGlowingEffect to be true)
+  },
+  "extraFeatures": {  // Extra features of the mod with optional registering. These configs are required to be the same on both server and client
+    "customSoulboundEnchant": true,  // Launch the game with a custom soulbound enchantment
+    "deathSightEnchant": {  // Custom death sight enchantment, goes on helmet and allows players to see graves with the glowing effect
+      "enabled": false,  // Enable enchantment
+      "range": 64.0,  // What range enchantment works on
+      "targets": "PLAYER_GRAVES"  // Can be OWN_GRAVES (only for your own deaths), PLAYER_GRAVES (for all player deaths), or ALL_GRAVES (not limited to graves generated when dying)
+    },
+    "graveKeys": {  // Custom key items for the graves
+      "enabled": false,  // Enable the item
+      "rebindable": true,  // If true, player can sneak + right click to rebind key to their latest grave
+      "required": true,  // If true, grave can't be claimed without the proper key
+      "receiveOnRespawn": true,  // If true, a key is received on respawn
+      "targeting": "PLAYER_GRAVE"  // Can be ANY_GRAVE (key can open all graves), PLAYER_GRAVE (key can open all graves bound to the same player as key), or SPECIFIC_GRAVE (key is specific to every grave)
+    },
+    "deathScroll": {  // Custom scroll item
+      "enabled": false,  // Enable custom item
+      "rebindable": false,  // If true, player can sneak + right click to rebind to latest grave/death
+      "receiveOnRespawn": false,  // Receive the item when respawning
+      "clickFunction": "VIEW_CONTENTS"  // Can be RESTORE_CONTENTS (restores the death/grave), VIEW_CONTENTS (bringing up the GUI for specific grave), or TELEPORT_TO_LOCATION (teleport the user of the item to the death location)
+    }
+  }
+}
 ```
+Wiki has been updated to this point. Following is still outdated
+TODO: Explain randomSpawn NBT format, explain potion effect config format, explain extra item on respawn config format
+
+---
+
 <details>
 <summary>
 Damage sources
