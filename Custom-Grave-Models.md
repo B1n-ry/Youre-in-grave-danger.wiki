@@ -1,9 +1,11 @@
+!!! This section is outdated. Most of the stuff written in here might still work, but some might not. Keep that in mind when looking here for info
+
 # Custom Grave Model Resource Pack
 This page is built as a guide for how to make new grave models
 
 ## Format
 This is the file for the default grave. Keep in mind that comments do not work in normal json, so this won't be copy-pastable
-```js
+```json5
 {
 	"texture_size": [64, 64],                               // Textures will use this resolution. If textures are not this size, they will be resized
 	"textures": {                                           // Standart stuff. If you don't know what this does look it up on the vanilla wiki
