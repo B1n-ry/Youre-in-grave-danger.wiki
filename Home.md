@@ -405,32 +405,21 @@ If you want specific coordinates to override grave generation, you can add these
 `y_dependant` is a boolean to tell weather the Y coordinates should be taken into account. If there's a defined height to the override area.
 `world_id` is the minecraft ID that refers to whatever world you want the override to be active in
 
----
-
-Wiki has been updated to this point. Following is still outdated
-
----
-
 ## Misc
 
-### GUI World translations
-With this resource pack file you can change how dimensions are presented in GUIs. Resource pack file is located in `assets/yigd/texts/dim_names.json`.
-File structure:
-```json
-{
-  "minecraft:overworld": "The FOO",
-  "minecraft:the_nether": "The BAR"
-}
-```
-
 ### Permissions API
-Commands and what permissions are required to use the commands (or permission level 2)<br>
-`/yigd moderate` - `yigd.command.moderate`<br>
-`/yigd rob [user]` - `yigd.command.rob`<br>
-`/yigd restore` - `yigd.command.restore`<br>
-`/yigd grave [user]` - `yigd.command.view`<br>
-`/yigd clear [user]` - `yigd.command.clear`<br>
-`/yigd whitelist` - `yigd.command.whitelist`<br>
-`yigd.command.delete` - Delete grave with GUI
+You're in Grave Danger uses Permission API to do some things. If players do not have specific permissions in this list, command configuration will be a fallback<br>
+`yigd.command.base_permission` is required for all `/yigd` commands<br>
+`/yigd latest` requires `yigd.command.view_latest` permission<br>
+`/yigd grave` requires `yigd.command.view_self` permission<br>
+`/yigd grave [player]` requires `yigd.command.view_user` permission<br>
+`/yigd moderate` requires `yigd.command.view_all` permission<br>
+`/yigd restore` (with or without arguments) requires `yigd.command.restore` permission<br>
+`/yigd rob` (with arguments) requires `yigd.command.rob` permission<br>
+`/yigd whitelist` (with all included commands) requires `yigd.command.whitelist` permission<br>
+Respective buttons through GUI also requires the same permissions
+
+To delete graves through GUI you're required to have the `yigd.command.delete` permission<br>
+To lock/unlock graves through GUI you're required to have the `yigd.command.locking` permission
 
 If you have any further questions, you can join my [discord server](https://discord.gg/GyrfpAVH3Q), or find any alternative way of asking me
