@@ -166,9 +166,17 @@ Config file located in `config/yigd.json`. This is meant to let you know what ea
     "glowingDistance": 15  // How far away the glowing effect will render for you (requires useGlowingEffect to be true)
   },
   "extraFeatures": {  // Extra features of the mod with optional registering. These configs are required to be the same on both server and client
-    "customSoulboundEnchant": true,  // Launch the game with a custom soulbound enchantment
+    "soulboundEnchant": {  // Custom soulbound enchantment. Items with this enchantment will be kept when respawning
+      "enabled": true,  // Enable enchantment
+      "isTreasure": true,  // Can be enchanted on loot items?
+      "isAvailableForEnchantedBookOffer": true,  // Can be bought from librarian villagers?
+      "isAvailableForRandomSelection": false  // Can be obtained through an enchantment table, or found on loot items?
+    },
     "deathSightEnchant": {  // Custom death sight enchantment, goes on helmet and allows players to see graves with the glowing effect
       "enabled": false,  // Enable enchantment
+      "isTreasure": true,  // Can be enchanted on loot items?
+      "isAvailableForEnchantedBookOffer": true,  // Can be bought from librarian villagers?
+      "isAvailableForRandomSelection": false  // Can be obtained through an enchantment table, or found on loot items?
       "range": 64.0,  // What range enchantment works on
       "targets": "PLAYER_GRAVES"  // Can be OWN_GRAVES (only for your own deaths), PLAYER_GRAVES (for all player deaths), or ALL_GRAVES (not limited to graves generated when dying)
     },
@@ -184,6 +192,11 @@ Config file located in `config/yigd.json`. This is meant to let you know what ea
       "rebindable": false,  // If true, player can sneak + right click to rebind to latest grave/death
       "receiveOnRespawn": false,  // Receive the item when respawning
       "clickFunction": "VIEW_CONTENTS"  // Can be RESTORE_CONTENTS (restores the death/grave), VIEW_CONTENTS (bringing up the GUI for specific grave), or TELEPORT_TO_LOCATION (teleport the user of the item to the death location)
+    },
+    "graveCompass": {  // Compass pointing to a grave
+      "receiveOnRespawn": true,  // Receive the compass when you respawn
+      "consumeOnUse": true,  // Delete from player inventory once the grave is found?
+      "deleteWhenUnlinked": true  // Delete if linked grave is not found anymore?
     }
   }
 }
