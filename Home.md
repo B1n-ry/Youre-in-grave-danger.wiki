@@ -28,8 +28,8 @@ Config file located in `config/yigd.json`. This is meant to let you know what ea
     "dropOnGroundSlots": []  // List of slots in your inventory (IDs for vanilla inventory will be 0-40) in which items will always drop on ground (instead of ending up in a grave if the grave config component would be enabled)
   },
   "expConfig": {  // Configure everything you want about player XP on death
-    "dropBehaviour": "VANILLA",  // XP drops with vanilla mechanics, with at most 100 XP points (takes you roughly to level 7 from no XP). Can be either VANILLA or PERCENTAGE. When PERCENTAGE, the dropPercentage config will decide how much is dropped.
-    "dropPercentage": 50,  // How much of your XP that will drop. All other XP will be gone. Requires dropBehaviour to be set to PERCENTAGE to work
+    "dropBehaviour": "BEST_OF_BOTH",  // When VANILLA, XP drops with vanilla mechanics, with at most 100 XP points (takes you roughly to level 7 from no XP). Can be either VANILLA or PERCENTAGE. When PERCENTAGE, the dropPercentage config will decide how much is dropped. BEST_OF_BOTH evaluates both vanilla and percent drop and picks the highest, and WORST_OF_BOTH does the same but with the lowest value
+    "dropPercentage": 0,  // How much of your XP that will drop. All other XP will be gone. Will not make any difference if dropBehaviour is set to VANILLA
     "keepPercentage": 0  // How much OF YOUR STORED XP should be kept on respawn
   },
   "graveConfig": {  // Configure your graves any way you want
@@ -185,6 +185,7 @@ Config file located in `config/yigd.json`. This is meant to let you know what ea
       "rebindable": true,  // If true, player can sneak + right click to rebind key to their latest grave
       "required": true,  // If true, grave can't be claimed without the proper key
       "receiveOnRespawn": true,  // If true, a key is received on respawn
+      "obtainableFromGui": true,  // If true, players can get a key to the specific grave when opening the grave GUI and clicking on a key button
       "targeting": "PLAYER_GRAVE"  // Can be ANY_GRAVE (key can open all graves), PLAYER_GRAVE (key can open all graves bound to the same player as key), or SPECIFIC_GRAVE (key is specific to every grave)
     },
     "deathScroll": {  // Custom scroll item
@@ -196,7 +197,9 @@ Config file located in `config/yigd.json`. This is meant to let you know what ea
     "graveCompass": {  // Compass pointing to a grave
       "receiveOnRespawn": true,  // Receive the compass when you respawn
       "consumeOnUse": true,  // Delete from player inventory once the grave is found?
-      "deleteWhenUnlinked": true  // Delete if linked grave is not found anymore?
+      "deleteWhenUnlinked": true,  // Delete if linked grave is not found anymore?
+      "cloneRecoveryCompassWithGUI": false,  // If player has a recovery compass, grave GUI will show a button with a compass, that if clicked, will give the player a grave compass pointing towards the grave (if pointToClosest is disabled)
+      "pointToClosest": "DISABLED"  // When DISABLED, grave compasses will only point to one grave. When ALL, compass will point towards the closest grave of all player graves. When PLAYER, compass will point towards the closest grave belonging to compass-holder.
     }
   }
 }
