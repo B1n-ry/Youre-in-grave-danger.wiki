@@ -195,7 +195,7 @@ Config file located in `config/yigd.json`. This is meant to let you know what ea
       "clickFunction": "VIEW_CONTENTS"  // Can be RESTORE_CONTENTS (restores the death/grave), VIEW_CONTENTS (bringing up the GUI for specific grave), or TELEPORT_TO_LOCATION (teleport the user of the item to the death location)
     },
     "graveCompass": {  // Compass pointing to a grave
-      "receiveOnRespawn": true,  // Receive the compass when you respawn
+      "receiveOnRespawn": false,  // Receive the compass when you respawn
       "consumeOnUse": true,  // Delete from player inventory once the grave is found?
       "deleteWhenUnlinked": true,  // Delete if linked grave is not found anymore?
       "cloneRecoveryCompassWithGUI": false,  // If player has a recovery compass, grave GUI will show a button with a compass, that if clicked, will give the player a grave compass pointing towards the grave (if pointToClosest is disabled)
