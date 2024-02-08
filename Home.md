@@ -347,7 +347,7 @@ If you want some items to always drop on the ground, and never be possible to be
 ### Random Delete Blacklist
 If the config graveSettings.itemLoss is enabled, items in this tag will be unaffected by the random item loss. Empty by default. To not lose too much valuables you can add container items here (shulker boxes, backpacks, and similar items). Tag can be found/edited at `data/yigd/tags/items/loss_immune.json`
 
-### Soulbound Blacklist - NOT YET IMPLEMENTED
+### Soulbound Blacklist
 Items in this tag can not get enchanted with the soulbound enchantment. Tag can be found/edited at `data/yigd/tags/items/soulbound_blacklist.json`
 
 ## Custom datapack files
