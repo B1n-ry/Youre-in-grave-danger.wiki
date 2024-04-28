@@ -123,10 +123,10 @@ Config file located in `config/yigd.json`. This is meant to let you know what ea
   "respawnConfig": {  // Module controlling everything you want about respawning
     "respawnEffects": [],  // Effects applied to player when respawning. See further below for format
     "respawnHealth": 20,  // Amount of health applied to player when respawning. If less than or equal to 0, health is not touched by the mod on respawn
-    "resetHunger": true,  // If true, hunger won't be replenished when dying and respawning
-    "respawnHunger": 20,  // Requires resetHunger to be false. Set hunger value on respawn
-    "resetSaturation": true,  // If true, saturation won't be replenished when dying and respawning
-    "respawnSaturation": 20.0,  // Requires resetSaturation to be false. Set saturation value on respawn
+    "resetHunger": true,  // If false, hunger won't be reset when dying and respawning (if you starved to death you will respawn starving)
+    "respawnHunger": 20,  // Requires resetHunger to be true. This value is what hunger will be set/reset to
+    "resetSaturation": true,  // If false, saturation won't be reset when dying and respawning
+    "respawnSaturation": 20.0,  // Requires resetSaturation to be true. This value is what saturation will be set/reset to
     "extraItemDrops": []  // Extra items received on respawn (every time). See further down for format
   },
   "compatConfig": {  // Module for configuring compatibilities with other mods
